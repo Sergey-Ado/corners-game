@@ -4,6 +4,7 @@ import { RoomData, RoomState } from '@repo/shared/room';
 import { UserStatus } from '@repo/shared/socketEvents';
 import RoomManager from '../../../src/socket/socketManager/roomManager.ts';
 import GameManager from '../../../src/socket/socketManager/gameManager.ts';
+import { GameData } from '@repo/shared/game';
 
 const mockRoomData: RoomData[] = [
   {
@@ -30,11 +31,18 @@ const mockRoomState: RoomState = {
   waitRoom: null,
 };
 
+const mockGameData: GameData[] = [
+  {
+    owner: { id: 'userId-3', username: 'User-3' },
+    guest: { id: 'user-4', username: 'User-4' },
+  },
+];
+
 describe('socketManager', () => {
   it('should set and return roomData', () => {
     const socketManager = new SocketManager();
 
-    socketManager.initial(mockRoomData);
+    socketManager.initial(mockRoomData, mockGameData);
 
     const roomState = socketManager.getRoomState('room-1');
 
@@ -71,7 +79,7 @@ describe('socketManager', () => {
   it('should add rooms and players to lobby using initial method', () => {
     const socketManager = new SocketManager();
 
-    socketManager.initial(mockRoomData);
+    socketManager.initial(mockRoomData, mockGameData);
 
     expect(socketManager['roomManager']['rooms']).toEqual(mockRoomData);
     expect(socketManager['lobbyManager']['players']).toEqual(players);
@@ -79,7 +87,7 @@ describe('socketManager', () => {
 
   it('should remove room and return ids of players in lobby', () => {
     const socketManager = new SocketManager();
-    socketManager.initial(mockRoomData);
+    socketManager.initial(mockRoomData, mockGameData);
 
     const result = socketManager.removeRoom('room-1');
 

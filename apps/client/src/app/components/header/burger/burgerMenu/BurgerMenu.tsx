@@ -53,7 +53,7 @@ export default function BurgerMenu({ onCloseMenu }: props) {
   return (
     <div
       className={clsx(
-        'absolute right-0 p-2 top-[calc(100%+8px)]',
+        'absolute right-0 p-2 top-[calc(100%+8px)] z-10',
         'flex flex-col',
         'bg-primary-light rounded-xl border dark:bg-primary-dark shadow-[0_0_20px_0_#272727]'
       )}

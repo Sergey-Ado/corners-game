@@ -38,6 +38,9 @@
   --color-container-dark: #00000073;
   --color-border-dark: var(--color-white);
 
+  --color-chess-cell-light: #fff;
+  --color-chess-cell-dark: #000;
+
   --breakpoint-2xs: 24rem;
   --breakpoint-xs: 32rem;
 }

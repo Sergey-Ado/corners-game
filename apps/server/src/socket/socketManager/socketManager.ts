@@ -4,6 +4,7 @@ import RoomManager from './roomManager.ts';
 import { RoomData, RoomState } from '@repo/shared/room';
 import { Player } from '@repo/shared/user';
 import GameManager from './gameManager.ts';
+import { GameData } from '@repo/shared/game';
 
 export class SocketManager {
   private lobbyManager = new LobbyManager();
@@ -24,11 +25,13 @@ export class SocketManager {
     return UserStatus.IN_LOBBY;
   }
 
-  public initial(mockRooms: RoomData[]): void {
+  public initial(mockRooms: RoomData[], mockGames: GameData[]): void {
     this.roomManager.setRooms(mockRooms);
     for (const room of mockRooms) {
       this.lobbyManager.addPlayer(room.owner);
     }
+
+    this.gameManager.setGames(mockGames);
   }
 
   public getRoomState(userId: string): RoomState {

@@ -71,5 +71,13 @@
     "cancel": "cancel",
     "refused": "refused to play.",
     "change-mind": "changed their mind about playing."
+  },
+  "game": {
+    "panel": {
+      "your-move": "Your move",
+      "opponents-move": "Opponent's move",
+      "reset": "Reset",
+      "move": "Move"
+    }
   }
 }

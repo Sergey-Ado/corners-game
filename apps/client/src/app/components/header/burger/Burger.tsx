@@ -33,7 +33,8 @@ export default function Burger() {
       <div
         className={clsx(
           'cursor-pointer rounded-full duration-300',
-          'hover:shadow-[0_0_20px_0_#272727] dark:hover:shadow-[0_0_20px_0_#fff]'
+          'hover:shadow-[0_0_20px_0_#272727] dark:hover:shadow-[0_0_20px_0_#fff]',
+          'relative z-2'
         )}
         onClick={onAvatarClick}>
         {icon}

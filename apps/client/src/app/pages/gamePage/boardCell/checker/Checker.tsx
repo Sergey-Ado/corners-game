@@ -1,12 +1,14 @@
 import clsx from 'clsx';
 
 interface props {
+  id: number;
   row: number;
   col: number;
   color: 'light' | 'dark';
+  onClick: (row: number, col: number) => void;
 }
 
-export default function Checker({ row, col, color }: props) {
+export default function Checker({ row, col, color, onClick }: props) {
   const fillColor = color === 'light' ? '#FEE0B1' : '#3F3423';
   const strokeColor = color === 'light' ? '#3F3423' : '#FEE0B1';
 
@@ -15,12 +17,15 @@ export default function Checker({ row, col, color }: props) {
       className={clsx(
         'flex justify-center items-center',
         'w-[12.5%] h-[12.5%] p-[1%] absolute',
-        'duration-300'
+        'duration-300',
+        alert
       )}
-      style={{ left: `${12.5 * col}%`, top: `${12.5 * row}%` }}>
+      style={{ left: `${12.5 * col}%`, top: `${12.5 * row}%` }}
+      onClick={() => onClick(row, col)}>
       <svg
-        width="640"
-        height="640"
+        width="100%"
+        height="100%"
+        className="rounded-full hover:shadow-[0_0_6px_6px_green] duration-300 hover:scale-80"
         viewBox="0 0 640 640"
         fill="none"
         xmlns="http://www.w3.org/2000/svg">

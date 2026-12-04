@@ -4,35 +4,82 @@ import BoardCell from './boardCell/BoardCell';
 import Checker from './boardCell/checker/Checker';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useCellAlerts } from '@/hooks/useCellAlerts';
 
 const startState: Array<{
+  id: number;
   row: number;
   col: number;
   color: 'light' | 'dark';
-  id: number;
+  isAlert: boolean;
 }> = Array.from({ length: 24 }, (_, index) => {
   const row = Math.floor(index / 4) + (index < 12 ? 0 : 2);
   const col = (index % 4) + (index < 12 ? 0 : 4);
 
-  return { id: index, row, col, color: index < 12 ? 'dark' : 'light' };
+  return {
+    id: index,
+    row,
+    col,
+    color: index < 12 ? 'dark' : 'light',
+    isAlert: false,
+  };
+});
+
+const initialSquares = Array.from({ length: 64 }, (_, index) => {
+  const row = Math.floor(index / 8);
+  const col = index % 8;
+
+  return { row, col, key: index };
 });
 
 export default function GamePage() {
-  const squares = Array.from({ length: 64 }, (_, index) => {
-    const row = Math.floor(index / 8);
-    const col = index % 8;
+  // const squares = Array.from({ length: 64 }, (_, index) => {
+  //   const row = Math.floor(index / 8);
+  //   const col = index % 8;
 
-    return <BoardCell row={row} col={col} key={index} />;
-  });
+  //   return <BoardCell row={row} col={col} key={index} onClick={onClickCell} />;
+  // });
 
   const [checkers] = useState(startState);
+  const [squares] = useState(initialSquares);
+  const alerts = useCellAlerts();
+  const [canClick, setCanClick] = useState(true);
+
+  const onClickCell: (row: number, col: number) => void = (row, col) => {
+    console.log(row, col);
+    // const temp = [...squares];
+    // const square = temp.find(item => item.row === row && item.col === col);
+
+    // if (!square) return;
+
+    // square.isAlert = !square.isAlert;
+
+    // setSquare(temp);
+    if (!canClick) return;
+    setCanClick(false);
+    alerts[row][col].callAlert(() => {
+      setCanClick(true);
+    });
+  };
 
   const array = checkers.map(checker => (
     <Checker
+      id={checker.id}
       row={checker.row}
       col={checker.col}
       color={checker.color}
       key={checker.id}
+      onClick={onClickCell}
+    />
+  ));
+
+  const boardCells = squares.map(square => (
+    <BoardCell
+      row={square.row}
+      col={square.col}
+      key={square.key}
+      onClick={onClickCell}
+      isAlert={alerts[square.row][square.col].isAlert}
     />
   ));
 
@@ -81,9 +128,9 @@ export default function GamePage() {
             )}
             role="grid"
             aria-label="Chess board">
-            {squares}
-
-            <div className="w-full h-full absolute">{array}</div>
+            {boardCells}
+            {array}
+            {/* <div className="w-full h-full absolute">{array}</div> */}
           </div>
         </div>
       </div>

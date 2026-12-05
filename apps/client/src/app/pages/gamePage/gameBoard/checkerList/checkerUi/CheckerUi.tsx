@@ -1,16 +1,13 @@
+import { Checker } from '@repo/shared/game';
 import clsx from 'clsx';
 
-interface props {
-  id: number;
-  row: number;
-  col: number;
-  color: 'light' | 'dark';
+interface props extends Checker {
   onClick: (row: number, col: number) => void;
 }
 
-export default function Checker({ row, col, color, onClick }: props) {
-  const fillColor = color === 'light' ? '#FEE0B1' : '#3F3423';
-  const strokeColor = color === 'light' ? '#3F3423' : '#FEE0B1';
+export default function CheckerUI({ row, col, color, onClick }: props) {
+  const fillColor = color === 'white' ? '#FEE0B1' : '#3F3423';
+  const strokeColor = color === 'white' ? '#3F3423' : '#FEE0B1';
 
   return (
     <div

@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import '../GamePage.css';
+import './BoardCell.css';
 
 interface props {
   row: number;

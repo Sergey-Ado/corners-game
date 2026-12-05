@@ -4,3 +4,12 @@ export interface GameData {
   owner: Player;
   guest: Player;
 }
+
+type CheckerColor = 'white' | 'black';
+
+export interface Checker {
+  id: number;
+  row: number;
+  col: number;
+  color: CheckerColor;
+}

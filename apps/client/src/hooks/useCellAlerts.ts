@@ -4,7 +4,7 @@ const initValues = Array.from({ length: 8 }, () =>
   Array.from({ length: 8 }, () => false)
 );
 
-export function useCellAlerts() {
+export default function useCellAlerts() {
   const [values, setValues] = useState(initValues);
 
   return Array.from({ length: 8 }, (_, row) =>

@@ -4,7 +4,8 @@ import BoardCell from './boardCell/BoardCell';
 import Checker from './boardCell/checker/Checker';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useCellAlerts } from '@/hooks/useCellAlerts';
+import useCellAlerts from '@/hooks/useCellAlerts';
+import useCellTexts from '@/hooks/useCellTexts';
 
 const startState: Array<{
   id: number;
@@ -44,6 +45,7 @@ export default function GamePage() {
   const [squares] = useState(initialSquares);
   const alerts = useCellAlerts();
   const [canClick, setCanClick] = useState(true);
+  const cellTexts = useCellTexts();
 
   const onClickCell: (row: number, col: number) => void = (row, col) => {
     console.log(row, col);
@@ -57,6 +59,8 @@ export default function GamePage() {
     // setSquare(temp);
     if (!canClick) return;
     setCanClick(false);
+
+    cellTexts[row][col].setText(`${row} - ${col}`);
     alerts[row][col].callAlert(() => {
       setCanClick(true);
     });
@@ -80,6 +84,7 @@ export default function GamePage() {
       key={square.key}
       onClick={onClickCell}
       isAlert={alerts[square.row][square.col].isAlert}
+      text={cellTexts[square.row][square.col].text}
     />
   ));
 

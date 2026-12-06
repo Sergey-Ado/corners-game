@@ -13,10 +13,10 @@ export default function useCellTexts() {
       const text = values[row][col];
 
       const setText = (value: string) => {
-        const temporary = structuredClone(values);
+        const temp = structuredClone(values);
 
-        temporary[row][col] = value;
-        setValues(structuredClone(temporary));
+        temp[row][col] = value;
+        setValues(structuredClone(temp));
       };
 
       return { text, setText };

@@ -1,0 +1,80 @@
+import { ChainLink, StepType } from '@/types/game.types';
+import { Checker, CheckerColor } from '@repo/shared/game';
+
+export default class CheckingClicksOnBoard {
+  public constructor(
+    private readonly row: number,
+    private readonly col: number,
+    private readonly color: CheckerColor,
+    private readonly checker: Checker | undefined,
+    private readonly chain: ChainLink[],
+    private readonly stepType: StepType
+  ) {}
+
+  public isFirstClickOnChecker() {
+    return (
+      this.checker &&
+      this.checker.color === this.color &&
+      this.chain.length === 0
+    );
+  }
+
+  public isSecondClickOnChecker() {
+    return (
+      this.checker &&
+      this.chain.length === 1 &&
+      this.chain[0].row === this.row &&
+      this.chain[0].col === this.col
+    );
+  }
+
+  public isClickOnNearCell() {
+    return (
+      !this.checker &&
+      this.chain.length === 1 &&
+      ((Math.abs(this.row - this.chain[0].row) === 1 &&
+        this.col === this.chain[0].col) ||
+        (Math.abs(this.col - this.chain[0].col) === 1 &&
+          this.row === this.chain[0].row))
+    );
+  }
+
+  public isClickOnCellBehindChecker(checkers: Checker[]) {
+    if (this.checker || this.chain.length === 0 || this.stepType === 'shift')
+      return false;
+
+    const lastIndex = this.chain.length - 1;
+    const deltaRow = Math.abs(this.row - this.chain[lastIndex].row);
+    const deltaCol = Math.abs(this.col - this.chain[lastIndex].col);
+
+    if (!(
+      (deltaRow === 2 && deltaCol === 0) ||
+      (deltaRow === 0 && deltaCol === 2)
+    ))
+      return false;
+
+    const middleRow = (this.row + this.chain[lastIndex].row) / 2;
+    const middleCol = (this.col + this.chain[lastIndex].col) / 2;
+    const middleChecker = checkers.some(
+      item => item.row === middleRow && item.col === middleCol
+    );
+
+    return (
+      middleChecker &&
+      this.chain.every(
+        item => !(item.row === this.row && item.col === this.col)
+      )
+    );
+  }
+
+  public isClickOnLastCell() {
+    if (this.chain.length === 0) return false;
+
+    const lastIndex = this.chain.length - 1;
+
+    return (
+      this.row === this.chain[lastIndex].row &&
+      this.col === this.chain[lastIndex].col
+    );
+  }
+}

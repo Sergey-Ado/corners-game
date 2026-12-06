@@ -5,7 +5,7 @@ export interface GameData {
   guest: Player;
 }
 
-type CheckerColor = 'white' | 'black';
+export type CheckerColor = 'white' | 'black';
 
 export interface Checker {
   id: number;

@@ -3,11 +3,15 @@ import clsx from 'clsx';
 
 interface props extends Checker {
   onClick: (row: number, col: number) => void;
+  select: boolean;
 }
 
-export default function CheckerUI({ row, col, color, onClick }: props) {
+export default function CheckerUI({ row, col, color, onClick, select }: props) {
   const fillColor = color === 'white' ? '#FEE0B1' : '#3F3423';
   const strokeColor = color === 'white' ? '#3F3423' : '#FEE0B1';
+  const selectStyle = select
+    ? 'shadow-[0_0_6px_6px_green] scale-80'
+    : 'hover:shadow-[0_0_6px_6px_green] hover:scale-80';
 
   return (
     <div
@@ -22,7 +26,7 @@ export default function CheckerUI({ row, col, color, onClick }: props) {
       <svg
         width="100%"
         height="100%"
-        className="rounded-full hover:shadow-[0_0_6px_6px_green] duration-300 hover:scale-80"
+        className={clsx('rounded-full duration-300', selectStyle)}
         viewBox="0 0 640 640"
         fill="none"
         xmlns="http://www.w3.org/2000/svg">

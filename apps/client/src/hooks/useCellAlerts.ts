@@ -11,14 +11,14 @@ export default function useCellAlerts() {
     Array.from({ length: 8 }, (__, col) => {
       const isAlert = values[row][col];
       const callAlert = (fn: () => void) => {
-        const temporary = structuredClone(values);
+        const temp = structuredClone(values);
 
-        temporary[row][col] = true;
-        setValues(structuredClone(temporary));
+        temp[row][col] = true;
+        setValues(structuredClone(temp));
 
         const timeout = setTimeout(() => {
-          temporary[row][col] = false;
-          setValues(structuredClone(temporary));
+          temp[row][col] = false;
+          setValues(structuredClone(temp));
           clearTimeout(timeout);
           fn();
         }, 300);

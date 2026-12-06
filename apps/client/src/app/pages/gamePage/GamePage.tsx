@@ -25,6 +25,8 @@ const initCheckers: Checker[] = Array.from(
   }
 );
 initCheckers[13].row = 4;
+initCheckers[12].row = 4;
+initCheckers[12].col = 3;
 
 export default function GamePage() {
   const [checkers] = useState(initCheckers);
@@ -34,11 +36,6 @@ export default function GamePage() {
   const canClickRef = useRef(true);
   const stepTypeRef = useRef<StepType>('unknown');
   const checkerSelects = useCheckerSelects();
-
-  const callAlert = (row: number, col: number) => {
-    canClickRef.current = false;
-    alerts[row][col].callAlert(() => (canClickRef.current = true));
-  };
 
   const onClickCell: (row: number, col: number) => void = (row, col) => {
     if (!canClickRef.current) return;
@@ -87,16 +84,34 @@ export default function GamePage() {
       return;
     }
 
-    callAlert(row, col);
+    canClickRef.current = false;
+    alerts[row][col].callAlert(() => (canClickRef.current = true));
   };
 
   const isAlerts = alerts.map(row => row.map(item => item.isAlert));
   const texts = cellTexts.map(row => row.map(item => item.text));
   const selects = checkerSelects.map(select => select.isSelect);
 
+  const onClickReset = () => {
+    for (const [index, value] of chainRef.current.entries()) {
+      const { row, col } = value;
+      if (index === 0) {
+        const checker = checkers.find(
+          item => item.row === row && item.col === col
+        );
+
+        if (checker) checkerSelects[checker.id].setIsSelect(false);
+      } else {
+        cellTexts[row][col].setText('');
+      }
+    }
+    stepTypeRef.current = 'unknown';
+    chainRef.current = [];
+  };
+
   return (
     <main>
-      <GameControls />
+      <GameControls onClickReset={onClickReset} />
       <div
         className={clsx(
           'flex grow shrink basis-0',

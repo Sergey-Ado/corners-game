@@ -1,3 +1,4 @@
+import { GameConstants } from '@/types/game.types';
 import { useState } from 'react';
 
 const initValues = Array.from({ length: 8 }, () =>
@@ -21,7 +22,7 @@ export default function useCellAlerts() {
           setValues(structuredClone(temp));
           clearTimeout(timeout);
           fn();
-        }, 300);
+        }, GameConstants.ALERT_DELAY);
       };
 
       return { isAlert, callAlert };

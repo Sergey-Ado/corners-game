@@ -68,7 +68,7 @@ export default class CheckingClicksOnBoard {
   }
 
   public isClickOnLastCell() {
-    if (this.chain.length === 0) return false;
+    if (this.chain.length < 2) return false;
 
     const lastIndex = this.chain.length - 1;
 

@@ -21,7 +21,8 @@ export default function App() {
         'bg-[url(/images/background-light.png)] dark:bg-[url(/images/background-dark.png)] bg-no-repeat bg-fixed bg-cover',
         'pt-2 pb-2',
         'font-rub select-none text-text-light dark:text-text-dark'
-      )}>
+      )}
+      role="app-div">
       <div
         className={clsx(
           'ml-auto mr-auto w-full max-w-7xl pl-2 pr-2 grow',

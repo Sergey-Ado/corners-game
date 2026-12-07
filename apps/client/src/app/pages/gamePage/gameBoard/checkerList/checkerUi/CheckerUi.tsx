@@ -21,12 +21,14 @@ export default function CheckerUI({ row, col, color, onClick, select }: props) {
         'duration-300',
         alert
       )}
+      role="checker-ui"
       style={{ left: `${12.5 * col}%`, top: `${12.5 * row}%` }}
       onClick={() => onClick(row, col)}>
       <svg
         width="100%"
         height="100%"
         className={clsx('rounded-full duration-300', selectStyle)}
+        role="checker-icon"
         viewBox="0 0 640 640"
         fill="none"
         xmlns="http://www.w3.org/2000/svg">

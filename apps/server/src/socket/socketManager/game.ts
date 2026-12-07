@@ -1,5 +1,6 @@
 import { Checker, GameConstants, GameState } from '@repo/shared/game';
 import { Player } from '@repo/shared/user';
+import reverseCoordinate from '../../utils/reverseCoordinate.ts';
 
 export default class Game {
   private checkers: Checker[];
@@ -38,11 +39,15 @@ export default class Game {
     const playerColor = userId === this.whitePlayer.id ? 'white' : 'black';
     const currentMove =
       userId === this.whitePlayer.id ? this.whiteMove : this.blackMove;
+    const checkers =
+      userId === this.whitePlayer.id
+        ? this.checkers
+        : reverseCoordinate(this.checkers);
 
     return {
       currentPlayer: this.currentPlayer,
       currentMove,
-      checkers: this.checkers,
+      checkers,
       playerColor,
     };
   }

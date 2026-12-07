@@ -47,6 +47,8 @@ const eslintBaseConfig = [
             env: { environment: false },
             fn: { function: false },
             args: { arguments: false },
+            ref: { reference: false },
+            temp: { temporary: false },
           },
         },
       ],

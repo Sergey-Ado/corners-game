@@ -1,26 +1,34 @@
+import { Checker } from '@repo/shared/game';
 import clsx from 'clsx';
 
-interface props {
-  row: number;
-  col: number;
-  color: 'light' | 'dark';
+interface props extends Checker {
+  onClick: (row: number, col: number) => void;
+  select: boolean;
 }
 
-export default function Checker({ row, col, color }: props) {
-  const fillColor = color === 'light' ? '#FEE0B1' : '#3F3423';
-  const strokeColor = color === 'light' ? '#3F3423' : '#FEE0B1';
+export default function CheckerUI({ row, col, color, onClick, select }: props) {
+  const fillColor = color === 'white' ? '#FEE0B1' : '#3F3423';
+  const strokeColor = color === 'white' ? '#3F3423' : '#FEE0B1';
+  const selectStyle = select
+    ? 'shadow-[0_0_6px_6px_green] scale-80'
+    : 'hover:shadow-[0_0_6px_6px_rgba(34,159,197,0.75)] hover:scale-80';
 
   return (
     <div
       className={clsx(
         'flex justify-center items-center',
         'w-[12.5%] h-[12.5%] p-[1%] absolute',
-        'duration-300'
+        'duration-300',
+        alert
       )}
-      style={{ left: `${12.5 * col}%`, top: `${12.5 * row}%` }}>
+      role="checker-ui"
+      style={{ left: `${12.5 * col}%`, top: `${12.5 * row}%` }}
+      onClick={() => onClick(row, col)}>
       <svg
-        width="640"
-        height="640"
+        width="100%"
+        height="100%"
+        className={clsx('rounded-full duration-300', selectStyle)}
+        role="checker-icon"
         viewBox="0 0 640 640"
         fill="none"
         xmlns="http://www.w3.org/2000/svg">

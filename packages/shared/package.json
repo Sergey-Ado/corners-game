@@ -27,7 +27,7 @@
     },
     "./game": {
       "types": "./src/types/game.ts",
-      "default": "./dist/types/games.js"
+      "default": "./dist/types/game.js"
     }
   },
   "scripts": {

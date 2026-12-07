@@ -1,4 +1,4 @@
-import { GameConstants } from '@/types/game.types';
+import { GameConstants } from '@repo/shared/game';
 import BoardCell from './boardCell/BoardCell';
 import clsx from 'clsx';
 import { JSX } from 'react';

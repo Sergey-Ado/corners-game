@@ -23,7 +23,7 @@ socket.on('connect', () => {
 });
 
 const { routerMiddleware } = getRouterMiddleware(socket);
-const { lobbyLoader } = getPageLoaders(socket);
+const { lobbyLoader, gameLoader } = getPageLoaders(socket);
 
 const router = createBrowserRouter([
   {
@@ -51,6 +51,7 @@ const router = createBrowserRouter([
         path: Pages.GAME,
         Component: GamePage,
         middleware: [routerMiddleware],
+        loader: gameLoader,
       },
       { path: '*', Component: ErrorPage },
     ],

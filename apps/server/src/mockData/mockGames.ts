@@ -1,6 +1,6 @@
-import { GameData } from '@repo/shared/game';
+import { GameInputData } from '@repo/shared/game';
 
-const mockGames: GameData[] = [
+const mockGames: GameInputData[] = [
   {
     owner: {
       id: '9eb7d982-2d3d-40e9-a54e-1b0d90091e2c',

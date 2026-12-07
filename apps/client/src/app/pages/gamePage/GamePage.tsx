@@ -1,35 +1,22 @@
 import clsx from 'clsx';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import useCellAlerts from '@/hooks/useCellAlerts';
 import useCellTexts from '@/hooks/useCellTexts';
 import GameControls from './gameControls/GameControls';
 import GameBoard from './gameBoard/GameBoard';
-import { Checker } from '@repo/shared/game';
+import { GameState } from '@repo/shared/game';
 import CheckerList from './gameBoard/checkerList/CheckerList';
-import { GameConstants, StepType } from '@/types/game.types';
+import { StepType } from '@/types/game.types';
 import useCheckerSelects from '@/hooks/useCheckerSelects';
 import CheckingClicksOnBoard from '@/utils/checkingClicksOnBoard';
-
-const initCheckers: Checker[] = Array.from(
-  { length: GameConstants.CHECKER_COUNT },
-  (_, index) => {
-    const row = Math.floor(index / 4) + (index < 12 ? 0 : 2);
-    const col = (index % 4) + (index < 12 ? 0 : 4);
-
-    return {
-      id: index,
-      row,
-      col,
-      color: index < 12 ? 'black' : 'white',
-    };
-  }
-);
-initCheckers[13].row = 4;
-initCheckers[12].row = 4;
-initCheckers[12].col = 3;
+import { useLoaderData } from 'react-router';
 
 export default function GamePage() {
-  const [checkers] = useState(initCheckers);
+  const { gameState } = useLoaderData<{
+    gameState: GameState;
+  }>();
+  const { checkers } = gameState;
+
   const alerts = useCellAlerts();
   const cellTexts = useCellTexts();
   const chainRef = useRef<Array<{ row: number; col: number }>>([]);

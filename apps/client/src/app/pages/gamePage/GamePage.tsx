@@ -96,11 +96,9 @@ export default function GamePage() {
     for (const [index, value] of chainRef.current.entries()) {
       const { row, col } = value;
       if (index === 0) {
-        const checker = checkers.find(
-          item => item.row === row && item.col === col
-        );
-
-        if (checker) checkerSelects[checker.id].setIsSelect(false);
+        for (const checker of checkers) {
+          checkerSelects[checker.id].setIsSelect(false);
+        }
       } else {
         cellTexts[row][col].setText('');
       }

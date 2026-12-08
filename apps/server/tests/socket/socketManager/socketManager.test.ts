@@ -274,8 +274,6 @@ describe('socketManager', () => {
     expect(game).not.toBeUndefined();
     expect(game?.whitePlayer).toEqual(player1);
     expect(game?.blackPlayer).toEqual(player2);
-    // { owner: player1, guest: player2 },
-    // ]);
   });
 
   it('should return undefined using okJoining method if room is not exist', () => {
@@ -351,5 +349,28 @@ describe('socketManager', () => {
     expect(result).toBeUndefined();
 
     spy.mockRestore();
+  });
+
+  it('should return game state by userId', () => {
+    const game = new Game({
+      owner: { id: 'user-1', username: 'User1' },
+      guest: { id: 'user-2', username: 'User2' },
+    });
+    const gameState = game.getGameState('user-1');
+
+    const socketManager = new SocketManager();
+    socketManager['gameManager']['games'] = [game];
+
+    const result = socketManager.getGameState('user-1');
+
+    expect(result).toEqual({ gameState });
+  });
+
+  it('should return undefined if game state is undefined', () => {
+    const socketManager = new SocketManager();
+
+    const result = socketManager.getGameState('user-1');
+
+    expect(result).toBeUndefined();
   });
 });

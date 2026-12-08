@@ -66,12 +66,12 @@ describe('GameManager', () => {
       owner: { id: 'user-1', username: 'User1' },
       guest: { id: 'user-2', username: 'User2' },
     });
-    const gameData = game.getGameData('user-1');
+    const gameData = game.getGameState('user-1');
 
     const gameManager = new GameManager();
     gameManager['games'] = [game];
 
-    const result = gameManager.getGameData('user-1');
+    const result = gameManager.getGameState('user-1');
 
     expect(result).toEqual(gameData);
   });
@@ -80,7 +80,7 @@ describe('GameManager', () => {
     const gameManager = new GameManager();
     gameManager['games'] = [];
 
-    const result = gameManager.getGameData('user-1');
+    const result = gameManager.getGameState('user-1');
 
     expect(result).toBeUndefined();
   });

@@ -29,9 +29,9 @@ export default class GameManager {
     );
   }
 
-  public getGameData(userId: string): GameState | undefined {
+  public getGameState(userId: string): GameState | undefined {
     const game = this.games.find(game => game.hasPlayer(userId));
 
-    if (game) return game.getGameData(userId);
+    if (game) return game.getGameState(userId);
   }
 }

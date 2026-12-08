@@ -18,7 +18,7 @@ describe('Game', () => {
 
     const game = new Game({ owner, guest });
 
-    const result = game.getGameData('user-1');
+    const result = game.getGameState('user-1');
 
     expect(result.playerColor).toBe('white');
     expect(result.currentMove).toBe(1);
@@ -31,7 +31,7 @@ describe('Game', () => {
 
     const game = new Game({ owner, guest });
 
-    const result = game.getGameData('user-2');
+    const result = game.getGameState('user-2');
 
     expect(result.playerColor).toBe('black');
     expect(result.currentMove).toBe(1);
@@ -47,7 +47,7 @@ describe('Game', () => {
     const game = new Game({ owner, guest });
     game['currentPlayer'] = guest;
 
-    const result = game.getGameData('user-2');
+    const result = game.getGameState('user-2');
 
     expect(result.currentMove).toBe(0);
   });

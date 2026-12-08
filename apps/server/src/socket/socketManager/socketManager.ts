@@ -127,7 +127,7 @@ export class SocketManager {
   }
 
   public getGameState(userId: string): { gameState: GameState } | undefined {
-    const gameState = this.gameManager.getGameData(userId);
+    const gameState = this.gameManager.getGameState(userId);
 
     if (gameState) return { gameState };
   }

@@ -19,10 +19,10 @@ const generalSlice = createSlice({
   name: 'general',
   initialState,
   reducers: {
-    changeShowSettings(state, action: { payload: boolean; type: string }) {
+    changeShowSettings(state, action: { payload: boolean }) {
       state.isShowSettings = action.payload;
     },
-    changeUserdata(state, action: { payload: UserOutput; type: string }) {
+    changeUserdata(state, action: { payload: UserOutput }) {
       state.userdata = action.payload;
     },
     changeIsOwnMove(state, action: { payload: string }) {

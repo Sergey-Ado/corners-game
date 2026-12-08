@@ -8,7 +8,7 @@ describe('Game', () => {
 
     const game = new Game({ owner, guest });
 
-    expect(game.owner).toEqual(owner);
-    expect(game.guest).toEqual(guest);
+    expect(game.whitePlayer).toEqual(owner);
+    expect(game.blackPlayer).toEqual(guest);
   });
 });

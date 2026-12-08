@@ -4,7 +4,8 @@ import { RoomData, RoomState } from '@repo/shared/room';
 import { UserStatus } from '@repo/shared/socketEvents';
 import RoomManager from '../../../src/socket/socketManager/roomManager.ts';
 import GameManager from '../../../src/socket/socketManager/gameManager.ts';
-import { GameData } from '@repo/shared/game';
+import { GameInputData } from '@repo/shared/game';
+import Game from '../../../src/socket/socketManager/game.ts';
 
 const mockRoomData: RoomData[] = [
   {
@@ -31,7 +32,7 @@ const mockRoomState: RoomState = {
   waitRoom: null,
 };
 
-const mockGameData: GameData[] = [
+const mockGameData: GameInputData[] = [
   {
     owner: { id: 'userId-3', username: 'User-3' },
     guest: { id: 'user-4', username: 'User-4' },
@@ -66,9 +67,9 @@ describe('socketManager', () => {
     const player = { id: 'user-1', username: 'username-1' };
     socketManager['gameManager']['games'] = [
       {
-        owner: player,
-        guest: { id: 'user-2', username: 'username-2' },
-      },
+        whitePlayer: player,
+        blackPlayer: { id: 'user-2', username: 'username-2' },
+      } as Game,
     ];
 
     const result = socketManager.getUserStatus(player);
@@ -266,9 +267,15 @@ describe('socketManager', () => {
       lobbyPlayerIds: [],
     });
     expect(socketManager['roomManager']['rooms']).toEqual([]);
-    expect(socketManager['gameManager']['games']).toEqual([
-      { owner: player1, guest: player2 },
-    ]);
+
+    const game = socketManager['gameManager']['games'].find(game =>
+      game.hasPlayer('user-1')
+    );
+    expect(game).not.toBeUndefined();
+    expect(game?.whitePlayer).toEqual(player1);
+    expect(game?.blackPlayer).toEqual(player2);
+    // { owner: player1, guest: player2 },
+    // ]);
   });
 
   it('should return undefined using okJoining method if room is not exist', () => {

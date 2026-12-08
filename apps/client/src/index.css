@@ -43,6 +43,18 @@
 
   --breakpoint-2xs: 24rem;
   --breakpoint-xs: 32rem;
+
+  --animate-checker-pulse: checker-pulse 1s ease-in-out infinite;
+
+  @keyframes checker-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(0.8);
+    }
+  }
 }
 
 @layer components {

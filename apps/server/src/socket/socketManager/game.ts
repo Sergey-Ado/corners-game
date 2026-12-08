@@ -38,7 +38,9 @@ export default class Game {
   public getGameData(userId: string): GameState {
     const playerColor = userId === this.whitePlayer.id ? 'white' : 'black';
     const currentMove =
-      userId === this.whitePlayer.id ? this.whiteMove : this.blackMove;
+      this.currentPlayer.id === this.whitePlayer.id
+        ? this.whiteMove
+        : this.blackMove;
     const checkers =
       userId === this.whitePlayer.id
         ? this.checkers

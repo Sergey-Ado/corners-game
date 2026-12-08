@@ -61,6 +61,6 @@ describe('CheckerUI', () => {
 
     const checkerIcon = screen.getByRole('checker-icon');
 
-    expect(checkerIcon).toHaveClass('scale-80');
+    expect(checkerIcon).toHaveClass('animate-checker-pulse');
   });
 });

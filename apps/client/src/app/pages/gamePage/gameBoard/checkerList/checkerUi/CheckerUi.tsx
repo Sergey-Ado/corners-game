@@ -16,7 +16,7 @@ export default function CheckerUI({ row, col, color, onClick, select }: props) {
   const fillColor = color === 'white' ? '#FEE0B1' : '#3F3423';
   const strokeColor = color === 'white' ? '#3F3423' : '#FEE0B1';
   const selectStyle = select
-    ? 'shadow-[0_0_6px_6px_green] scale-80'
+    ? 'animate-checker-pulse shadow-[0_0_6px_6px_rgba(34,159,197,0.75)]'
     : isOwnMove
       ? 'hover:shadow-[0_0_6px_6px_rgba(34,159,197,0.75)] hover:scale-80'
       : '';

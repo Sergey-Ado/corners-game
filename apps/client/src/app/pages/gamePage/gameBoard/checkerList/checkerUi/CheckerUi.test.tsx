@@ -2,6 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import CheckerUI from './CheckerUi';
 
+vi.mock('react-redux', () => ({
+  useSelector: () => vi.fn(),
+}));
+
 describe('CheckerUI', () => {
   it('should rendered', () => {
     render(

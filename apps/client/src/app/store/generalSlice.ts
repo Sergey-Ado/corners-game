@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { CheckerColor } from '@repo/shared/game';
 import { UserOutput } from '@repo/shared/user';
 
 export const initialState = {
@@ -6,6 +7,11 @@ export const initialState = {
   userdata: {
     id: '',
     username: '',
+  },
+  game: {
+    isOwnMove: true,
+    ownColor: 'light',
+    currentMove: 0,
   },
 };
 
@@ -19,8 +25,23 @@ const generalSlice = createSlice({
     changeUserdata(state, action: { payload: UserOutput; type: string }) {
       state.userdata = action.payload;
     },
+    changeIsOwnMove(state, action: { payload: string }) {
+      state.game.isOwnMove = action.payload === state.userdata.id;
+    },
+    changeOwnColor(state, action: { payload: CheckerColor }) {
+      state.game.ownColor = action.payload;
+    },
+    changeCurrentMove(state, action: { payload: number }) {
+      state.game.currentMove = action.payload;
+    },
   },
 });
 
-export const { changeShowSettings, changeUserdata } = generalSlice.actions;
+export const {
+  changeShowSettings,
+  changeUserdata,
+  changeIsOwnMove,
+  changeOwnColor,
+  changeCurrentMove,
+} = generalSlice.actions;
 export default generalSlice.reducer;

@@ -10,12 +10,27 @@ import { StepType } from '@/types/game.types';
 import useCheckerSelects from '@/hooks/useCheckerSelects';
 import CheckingClicksOnBoard from '@/utils/checkingClicksOnBoard';
 import { useLoaderData } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  changeCurrentMove,
+  changeIsOwnMove,
+  changeOwnColor,
+} from '@/app/store/generalSlice';
+import { RootState } from '@/app/store/store';
 
 export default function GamePage() {
   const { gameState } = useLoaderData<{
     gameState: GameState;
   }>();
-  const { checkers } = gameState;
+  const { checkers, currentPlayer, playerColor, currentMove } = gameState;
+
+  const dispatch = useDispatch();
+  dispatch(changeIsOwnMove(currentPlayer.id));
+  dispatch(changeOwnColor(playerColor));
+  dispatch(changeCurrentMove(currentMove));
+  const isOwnMove = useSelector(
+    (state: RootState) => state.general.game.isOwnMove
+  );
 
   const alerts = useCellAlerts();
   const cellTexts = useCellTexts();
@@ -25,7 +40,7 @@ export default function GamePage() {
   const checkerSelects = useCheckerSelects();
 
   const onClickCell: (row: number, col: number) => void = (row, col) => {
-    if (!canClickRef.current) return;
+    if (!isOwnMove || !canClickRef.current) return;
 
     const checker = checkers.find(item => item.row === row && item.col === col);
 

@@ -1,5 +1,7 @@
+import { RootState } from '@/app/store/store';
 import { Checker } from '@repo/shared/game';
 import clsx from 'clsx';
+import { useSelector } from 'react-redux';
 
 interface props extends Checker {
   onClick: (row: number, col: number) => void;
@@ -7,11 +9,17 @@ interface props extends Checker {
 }
 
 export default function CheckerUI({ row, col, color, onClick, select }: props) {
+  const isOwnMove = useSelector(
+    (state: RootState) => state.general.game.isOwnMove
+  );
+
   const fillColor = color === 'white' ? '#FEE0B1' : '#3F3423';
   const strokeColor = color === 'white' ? '#3F3423' : '#FEE0B1';
   const selectStyle = select
     ? 'shadow-[0_0_6px_6px_green] scale-80'
-    : 'hover:shadow-[0_0_6px_6px_rgba(34,159,197,0.75)] hover:scale-80';
+    : isOwnMove
+      ? 'hover:shadow-[0_0_6px_6px_rgba(34,159,197,0.75)] hover:scale-80'
+      : '';
 
   return (
     <div

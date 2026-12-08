@@ -2,6 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import BoardCell from './BoardCell';
 
+vi.mock('react-redux', () => ({
+  useSelector: () => vi.fn(),
+}));
+
 describe('BoardCell', () => {
   it('should rendered', () => {
     render(

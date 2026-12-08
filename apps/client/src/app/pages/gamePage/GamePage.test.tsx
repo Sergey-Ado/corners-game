@@ -40,7 +40,11 @@ const { mockLoaderData } = vi.hoisted(() => {
 
 vi.mock('react-router', () => ({
   useLoaderData: mockLoaderData,
-  // useNavigate: () => mockNavigate,
+}));
+
+vi.mock('react-redux', () => ({
+  useDispatch: () => vi.fn(),
+  useSelector: () => vi.fn(),
 }));
 
 beforeEach(() => {

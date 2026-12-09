@@ -4,7 +4,7 @@ import useCellAlerts from '@/hooks/useCellAlerts';
 import useCellTexts from '@/hooks/useCellTexts';
 import GameControls from './gameControls/GameControls';
 import GameBoard from './gameBoard/GameBoard';
-import { GameState } from '@repo/shared/game';
+import { GameState, SequenceMember } from '@repo/shared/game';
 import CheckerList from './gameBoard/checkerList/CheckerList';
 import { StepType } from '@/types/game.types';
 import useCheckerSelects from '@/hooks/useCheckerSelects';
@@ -38,7 +38,7 @@ export default function GamePage() {
 
   const alerts = useCellAlerts();
   const cellTexts = useCellTexts();
-  const chainRef = useRef<Array<{ row: number; col: number }>>([]);
+  const sequenceRef = useRef<SequenceMember[]>([]);
   const canClickRef = useRef(true);
   const stepTypeRef = useRef<StepType>('unknown');
   const checkerSelects = useCheckerSelects();
@@ -56,40 +56,40 @@ export default function GamePage() {
       col,
       'white',
       checker,
-      chainRef.current,
+      sequenceRef.current,
       stepTypeRef.current
     );
 
     if (checker && checkingClicks.isFirstClickOnChecker()) {
-      chainRef.current.push({ row, col });
+      sequenceRef.current.push({ row, col });
       checkerSelects[checker.id].setIsSelect(true);
       return;
     }
 
     if (checker && checkingClicks.isSecondClickOnChecker()) {
-      chainRef.current.pop();
+      sequenceRef.current.pop();
       checkerSelects[checker.id].setIsSelect(false);
       return;
     }
 
     if (checkingClicks.isClickOnNearCell()) {
       stepTypeRef.current = 'shift';
-      chainRef.current.push({ row, col });
+      sequenceRef.current.push({ row, col });
       cellTexts[row][col].setText('1');
       return;
     }
 
     if (checkingClicks.isClickOnCellBehindChecker(checkers)) {
       stepTypeRef.current = 'jump';
-      chainRef.current.push({ row, col });
-      cellTexts[row][col].setText(String(chainRef.current.length - 1));
+      sequenceRef.current.push({ row, col });
+      cellTexts[row][col].setText(String(sequenceRef.current.length - 1));
       return;
     }
 
     if (checkingClicks.isClickOnLastCell()) {
-      chainRef.current.pop();
+      sequenceRef.current.pop();
       cellTexts[row][col].setText('');
-      if (chainRef.current.length === 1) stepTypeRef.current = 'unknown';
+      if (sequenceRef.current.length === 1) stepTypeRef.current = 'unknown';
       return;
     }
 
@@ -102,7 +102,7 @@ export default function GamePage() {
   const selects = checkerSelects.map(select => select.isSelect);
 
   const onClickReset = () => {
-    for (const [index, value] of chainRef.current.entries()) {
+    for (const [index, value] of sequenceRef.current.entries()) {
       const { row, col } = value;
       if (index === 0) {
         for (const checker of checkers) {
@@ -113,14 +113,14 @@ export default function GamePage() {
       }
     }
     stepTypeRef.current = 'unknown';
-    chainRef.current = [];
+    sequenceRef.current = [];
   };
 
   const onClickMove = () => {
-    if (chainRef.current.length < 2) {
+    if (sequenceRef.current.length < 2) {
       toast.error(errorMessage);
     } else {
-      socket.emit('game:chain-to-server', { chain: chainRef.current });
+      socket.emit('game:sequence-to-server', { sequence: sequenceRef.current });
     }
   };
 

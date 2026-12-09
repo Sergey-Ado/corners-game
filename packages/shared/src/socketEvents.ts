@@ -1,4 +1,4 @@
-import { ChainLink, Checker, GameState } from './types/game.ts';
+import { Checker, GameState, SequenceMember } from './types/game.ts';
 import { RoomData, RoomState } from './types/room.ts';
 import { Player } from './types/user.ts';
 
@@ -17,8 +17,8 @@ type ClientEvent =
   | { type: 'lobby:ok-joining' }
   | { type: 'game:ask-state' }
   | {
-      type: 'game:chain-to-server';
-      payload: { chain: ChainLink[] };
+      type: 'game:sequence-to-server';
+      payload: { sequence: SequenceMember[] };
     };
 
 type ServerEvent =
@@ -37,10 +37,10 @@ type ServerEvent =
   | { type: 'game:started-game' }
   | { type: 'game:send-state'; payload: { gameState: GameState } }
   | {
-      type: 'game:chain-to-server';
+      type: 'game:sequence-to-server';
       payload: {
         checker: Checker;
-        chain: ChainLink[];
+        sequence: SequenceMember[];
         currentPlayer: Player;
         currentMove: number;
       };

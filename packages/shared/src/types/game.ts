@@ -28,7 +28,7 @@ export interface GameState {
   playerColor: CheckerColor;
 }
 
-export interface ChainLink {
+export interface SequenceMember {
   row: number;
   col: number;
 }

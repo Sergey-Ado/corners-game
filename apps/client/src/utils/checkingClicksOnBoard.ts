@@ -1,5 +1,5 @@
 import { StepType } from '@/types/game.types';
-import { ChainLink, Checker, CheckerColor } from '@repo/shared/game';
+import { Checker, CheckerColor, SequenceMember } from '@repo/shared/game';
 
 export default class CheckingClicksOnBoard {
   public constructor(
@@ -7,7 +7,7 @@ export default class CheckingClicksOnBoard {
     private readonly col: number,
     private readonly color: CheckerColor,
     private readonly checker: Checker | undefined,
-    private readonly chain: ChainLink[],
+    private readonly chain: SequenceMember[],
     private readonly stepType: StepType
   ) {}
 

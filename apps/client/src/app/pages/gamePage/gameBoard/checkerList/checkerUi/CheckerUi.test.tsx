@@ -1,6 +1,25 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import CheckerUI from './CheckerUi';
+
+const { mockState } = vi.hoisted(() => ({
+  mockState: {
+    general: {
+      game: {
+        isOwnMove: true,
+      },
+    },
+  },
+}));
+
+vi.mock('react-redux', () => ({
+  useSelector: (selector: (state: typeof mockState) => unknown) =>
+    selector(mockState),
+}));
+
+beforeEach(() => {
+  mockState.general.game.isOwnMove = true;
+});
 
 describe('CheckerUI', () => {
   it('should rendered', () => {
@@ -57,6 +76,24 @@ describe('CheckerUI', () => {
 
     const checkerIcon = screen.getByRole('checker-icon');
 
-    expect(checkerIcon).toHaveClass('scale-80');
+    expect(checkerIcon).toHaveClass('animate-checker-pulse');
+  });
+
+  it('should not has hover class if isOwnMove is false', () => {
+    mockState.general.game.isOwnMove = false;
+    render(
+      <CheckerUI
+        id={0}
+        row={0}
+        col={0}
+        color="white"
+        onClick={() => {}}
+        select={false}
+      />
+    );
+
+    const checkerUi = screen.getByRole('checker-ui');
+
+    expect(checkerUi).not.toHaveClass('hover:scale-80');
   });
 });

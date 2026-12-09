@@ -1,6 +1,25 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import BoardCell from './BoardCell';
+
+const { mockState } = vi.hoisted(() => ({
+  mockState: {
+    general: {
+      game: {
+        isOwnMove: true,
+      },
+    },
+  },
+}));
+
+vi.mock('react-redux', () => ({
+  useSelector: (selector: (state: typeof mockState) => unknown) =>
+    selector(mockState),
+}));
+
+beforeEach(() => {
+  mockState.general.game.isOwnMove = true;
+});
 
 describe('BoardCell', () => {
   it('should rendered', () => {
@@ -43,5 +62,16 @@ describe('BoardCell', () => {
     const styles = getComputedStyle(boardCell);
 
     expect(styles.background).toBe('rgb(255, 0, 0)');
+  });
+
+  it('should not has chess-square class if isOwnMove is false', () => {
+    mockState.general.game.isOwnMove = false;
+    render(
+      <BoardCell row={0} col={0} onClick={() => {}} text="" isAlert={false} />
+    );
+
+    const boardCell = screen.getByRole('gridcell');
+
+    expect(boardCell).not.toHaveClass('chess-square');
   });
 });

@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import useCellAlerts from './useCellAlerts';
-import { GameConstants } from '@/types/game.types';
+import { GameConstants } from '@repo/shared/game';
 
 const mockCallback = vi.fn();
 

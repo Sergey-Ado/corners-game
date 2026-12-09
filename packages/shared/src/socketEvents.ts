@@ -1,3 +1,4 @@
+import { GameState } from './types/game.ts';
 import { RoomData, RoomState } from './types/room.ts';
 import { Player } from './types/user.ts';
 
@@ -13,7 +14,8 @@ type ClientEvent =
   | { type: 'lobby:create-room' }
   | { type: 'lobby:ask-joining'; payload: { roomId: string } }
   | { type: 'lobby:cancel-joining' }
-  | { type: 'lobby:ok-joining' };
+  | { type: 'lobby:ok-joining' }
+  | { type: 'game:ask-state' };
 
 type ServerEvent =
   | {
@@ -28,7 +30,8 @@ type ServerEvent =
       type: 'lobby:canceled-joining';
       payload: { room: RoomData; initiator: Player };
     }
-  | { type: 'game:started-game' };
+  | { type: 'game:started-game' }
+  | { type: 'game:send-state'; payload: { gameState: GameState } };
 
 type EventName<T> = T extends { type: infer K } ? K : never;
 

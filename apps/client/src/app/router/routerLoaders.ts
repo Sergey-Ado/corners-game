@@ -1,3 +1,4 @@
+import { GameState } from '@repo/shared/game';
 import { RoomState } from '@repo/shared/room';
 import {
   ClientToServerEvents,
@@ -22,5 +23,19 @@ export default function getPageLoaders(
     return { roomState, socket };
   };
 
-  return { lobbyLoader };
+  const gameLoader = async () => {
+    const gameState = await new Promise<GameState>(res => {
+      const handler = ({ gameState }: { gameState: GameState }) => {
+        res(gameState);
+      };
+
+      socket.on('game:send-state', handler);
+
+      socket.emit('game:ask-state');
+    });
+
+    return { gameState, socket };
+  };
+
+  return { lobbyLoader, gameLoader };
 }

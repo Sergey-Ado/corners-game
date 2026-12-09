@@ -1,4 +1,4 @@
-import { GameConstants } from '@/types/game.types';
+import { GameConstants } from '@repo/shared/game';
 import { useState } from 'react';
 
 const initValues = Array.from(
@@ -13,10 +13,13 @@ export default function useCheckerSelects() {
     const isSelect = values[index];
 
     const setIsSelect = (isSelect: boolean) => {
-      const temp = structuredClone(values);
+      setValues(previousValues => {
+        const nextValues = structuredClone(previousValues);
 
-      temp[index] = isSelect;
-      setValues(structuredClone(temp));
+        nextValues[index] = isSelect;
+
+        return nextValues;
+      });
     };
 
     return { isSelect, setIsSelect };

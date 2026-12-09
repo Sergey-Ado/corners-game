@@ -1,4 +1,4 @@
-import { GameConstants } from '@/types/game.types';
+import { GameConstants } from '@repo/shared/game';
 import { useState } from 'react';
 
 const initValues = Array.from({ length: 8 }, () =>

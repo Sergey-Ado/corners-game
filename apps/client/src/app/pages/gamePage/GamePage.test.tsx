@@ -42,12 +42,24 @@ vi.mock('react-router', () => ({
   useLoaderData: mockLoaderData,
 }));
 
+const { mockState } = vi.hoisted(() => ({
+  mockState: {
+    general: {
+      game: {
+        isOwnMove: true,
+      },
+    },
+  },
+}));
+
 vi.mock('react-redux', () => ({
+  useSelector: (selector: (state: typeof mockState) => unknown) =>
+    selector(mockState),
   useDispatch: () => vi.fn(),
-  useSelector: () => vi.fn(),
 }));
 
 beforeEach(() => {
+  mockState.general.game.isOwnMove = true;
   mockLoaderData.mockReturnValue({ gameState });
 });
 

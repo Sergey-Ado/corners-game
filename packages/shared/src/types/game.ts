@@ -27,3 +27,8 @@ export interface GameState {
   checkers: Checker[];
   playerColor: CheckerColor;
 }
+
+export interface ChainLink {
+  row: number;
+  col: number;
+}

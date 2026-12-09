@@ -5,9 +5,10 @@ import { useSelector } from 'react-redux';
 
 interface props {
   onClickReset: () => void;
+  onClickMove: () => void;
 }
 
-export default function GameControls({ onClickReset }: props) {
+export default function GameControls({ onClickReset, onClickMove }: props) {
   const isOwnMove = useSelector(
     (state: RootState) => state.general.game.isOwnMove
   );
@@ -42,7 +43,8 @@ export default function GameControls({ onClickReset }: props) {
         <button
           type="button"
           className="button px-2 py-1"
-          disabled={!isOwnMove}>
+          disabled={!isOwnMove}
+          onClick={onClickMove}>
           {move}
         </button>
       </div>

@@ -1,4 +1,4 @@
-import { GameState } from './types/game.ts';
+import { ChainLink, Checker, GameState } from './types/game.ts';
 import { RoomData, RoomState } from './types/room.ts';
 import { Player } from './types/user.ts';
 
@@ -15,7 +15,11 @@ type ClientEvent =
   | { type: 'lobby:ask-joining'; payload: { roomId: string } }
   | { type: 'lobby:cancel-joining' }
   | { type: 'lobby:ok-joining' }
-  | { type: 'game:ask-state' };
+  | { type: 'game:ask-state' }
+  | {
+      type: 'game:chain-to-server';
+      payload: { chain: ChainLink[] };
+    };
 
 type ServerEvent =
   | {
@@ -31,7 +35,16 @@ type ServerEvent =
       payload: { room: RoomData; initiator: Player };
     }
   | { type: 'game:started-game' }
-  | { type: 'game:send-state'; payload: { gameState: GameState } };
+  | { type: 'game:send-state'; payload: { gameState: GameState } }
+  | {
+      type: 'game:chain-to-server';
+      payload: {
+        checker: Checker;
+        chain: ChainLink[];
+        currentPlayer: Player;
+        currentMove: number;
+      };
+    };
 
 type EventName<T> = T extends { type: infer K } ? K : never;
 

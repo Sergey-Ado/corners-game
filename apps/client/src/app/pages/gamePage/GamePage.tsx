@@ -17,10 +17,14 @@ import {
   changeOwnColor,
 } from '@/app/store/generalSlice';
 import { RootState } from '@/app/store/store';
+import { TypedSocket } from '@/types/general.types';
+import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 export default function GamePage() {
-  const { gameState } = useLoaderData<{
+  const { gameState, socket } = useLoaderData<{
     gameState: GameState;
+    socket: TypedSocket;
   }>();
   const { checkers, currentPlayer, playerColor, currentMove } = gameState;
 
@@ -38,6 +42,9 @@ export default function GamePage() {
   const canClickRef = useRef(true);
   const stepTypeRef = useRef<StepType>('unknown');
   const checkerSelects = useCheckerSelects();
+
+  const { t } = useTranslation();
+  const errorMessage = t('game.error');
 
   const onClickCell: (row: number, col: number) => void = (row, col) => {
     if (!isOwnMove || !canClickRef.current) return;
@@ -109,9 +116,17 @@ export default function GamePage() {
     chainRef.current = [];
   };
 
+  const onClickMove = () => {
+    if (chainRef.current.length < 2) {
+      toast.error(errorMessage);
+    } else {
+      socket.emit('game:chain-to-server', { chain: chainRef.current });
+    }
+  };
+
   return (
     <main>
-      <GameControls onClickReset={onClickReset} />
+      <GameControls onClickReset={onClickReset} onClickMove={onClickMove} />
       <div
         className={clsx(
           'flex grow shrink basis-0',

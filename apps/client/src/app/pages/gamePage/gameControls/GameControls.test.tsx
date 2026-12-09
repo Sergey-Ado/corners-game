@@ -32,7 +32,7 @@ beforeEach(() => {
 describe('GameControls', () => {
   it('shows the current move and enables controls on the local player turn', () => {
     const onClickReset = vi.fn();
-    render(<GameControls onClickReset={onClickReset} />);
+    render(<GameControls onClickReset={onClickReset} onClickMove={() => {}} />);
 
     expect(screen.getByText('game.panel.your-move: 3')).toBeInTheDocument();
     expect(
@@ -45,7 +45,7 @@ describe('GameControls', () => {
 
   it('shows the opponent turn and disables controls when it is not the local turn', () => {
     mockState.general.game.isOwnMove = false;
-    render(<GameControls onClickReset={vi.fn()} />);
+    render(<GameControls onClickReset={vi.fn()} onClickMove={() => {}} />);
 
     expect(
       screen.getByText('game.panel.opponents-move: 3')
@@ -60,7 +60,7 @@ describe('GameControls', () => {
 
   it('calls onClickReset when the reset button is clicked', () => {
     const onClickReset = vi.fn();
-    render(<GameControls onClickReset={onClickReset} />);
+    render(<GameControls onClickReset={onClickReset} onClickMove={() => {}} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'game.panel.reset' }));
 

@@ -1,5 +1,5 @@
-import { ChainLink, StepType } from '@/types/game.types';
-import { Checker, CheckerColor } from '@repo/shared/game';
+import { StepType } from '@/types/game.types';
+import { ChainLink, Checker, CheckerColor } from '@repo/shared/game';
 
 export default class CheckingClicksOnBoard {
   public constructor(

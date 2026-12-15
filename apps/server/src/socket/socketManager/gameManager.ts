@@ -1,6 +1,6 @@
 import { RoomData } from '@repo/shared/room';
 import Game from './game.ts';
-import { GameInputData, GameState } from '@repo/shared/game';
+import { ClickStatus, GameInputData, GameState } from '@repo/shared/game';
 
 export default class GameManager {
   private games: Game[] = [];
@@ -32,6 +32,20 @@ export default class GameManager {
   public getGameState(userId: string): GameState | undefined {
     const game = this.games.find(game => game.hasPlayer(userId));
 
-    if (game) return game.getGameState(userId);
+    if (!game) return;
+
+    return game.getGameState(userId);
+  }
+
+  public getClickStatus(
+    userId: string,
+    row: number,
+    col: number
+  ): ClickStatus | undefined {
+    const game = this.games.find(game => game.hasPlayer(userId));
+
+    if (!game) return;
+
+    return game.getClickStatus(userId, row, col);
   }
 }

@@ -1,4 +1,9 @@
-import { Checker, GameState, SequenceMember } from './types/game.ts';
+import {
+  // Checker,
+  ClickStatus,
+  GameState,
+  // SequenceMember,
+} from './types/game.ts';
 import { RoomData, RoomState } from './types/room.ts';
 import { Player } from './types/user.ts';
 
@@ -16,10 +21,11 @@ type ClientEvent =
   | { type: 'lobby:cancel-joining' }
   | { type: 'lobby:ok-joining' }
   | { type: 'game:ask-state' }
-  | {
-      type: 'game:sequence-to-server';
-      payload: { sequence: SequenceMember[] };
-    };
+  // | {
+  //     type: 'game:sequence-to-server';
+  //     payload: { sequence: SequenceMember[] };
+  //   };
+  | { type: 'game:click-cell'; payload: { row: number; col: number } };
 
 type ServerEvent =
   | {
@@ -36,15 +42,16 @@ type ServerEvent =
     }
   | { type: 'game:started-game' }
   | { type: 'game:send-state'; payload: { gameState: GameState } }
-  | {
-      type: 'game:sequence-to-server';
-      payload: {
-        checker: Checker;
-        sequence: SequenceMember[];
-        currentPlayer: Player;
-        currentMove: number;
-      };
-    };
+  // | {
+  //     type: 'game:sequence-to-server';
+  //     payload: {
+  //       checker: Checker;
+  //       sequence: SequenceMember[];
+  //       currentPlayer: Player;
+  //       currentMove: number;
+  //     };
+  //   }
+  | { type: 'game:send-click-status'; payload: { clickStatus: ClickStatus } };
 
 type EventName<T> = T extends { type: infer K } ? K : never;
 

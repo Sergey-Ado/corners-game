@@ -2,36 +2,21 @@ import { GameConstants } from '@repo/shared/game';
 import BoardCell from './boardCell/BoardCell';
 import clsx from 'clsx';
 import { JSX } from 'react';
+import { TypedSocket } from '@/types/general.types';
 
 interface props {
-  isAlerts: boolean[][];
-  texts: string[][];
-  onClick: (row: number, col: number) => void;
+  socket: TypedSocket;
   children: JSX.Element | JSX.Element[];
 }
 
-export default function GameBoard({
-  isAlerts,
-  texts,
-  onClick,
-  children,
-}: props) {
+export default function GameBoard({ socket, children }: props) {
   const boardCells = Array.from(
     { length: GameConstants.ROW_COUNT * GameConstants.COL_COUNT },
     (_, index) => {
       const row = Math.floor(index / GameConstants.ROW_COUNT);
       const col = index % GameConstants.COL_COUNT;
 
-      return (
-        <BoardCell
-          row={row}
-          col={col}
-          key={index}
-          isAlert={isAlerts[row][col]}
-          text={texts[row][col]}
-          onClick={onClick}
-        />
-      );
+      return <BoardCell row={row} col={col} key={index} socket={socket} />;
     }
   );
 

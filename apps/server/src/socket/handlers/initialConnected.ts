@@ -1,6 +1,6 @@
 import { TypedServerIo, TypedSocket } from '../../types/types.ts';
 import getSocketMiddleware from '../middlewares/socketMiddleware.ts';
-import { sendGameState } from './gameHandlers.ts';
+import { sendClickStatus, sendGameState } from './gameHandlers.ts';
 import initialSocketStores from './initialSocketStores.ts';
 import {
   cancelJoining,
@@ -42,6 +42,7 @@ const initialConnected = (io: TypedServerIo) => {
     socket.on('lobby:ok-joining', okJoining(handlerData));
 
     socket.on('game:ask-state', sendGameState(handlerData));
+    socket.on('game:click-cell', sendClickStatus(handlerData));
   };
 };
 

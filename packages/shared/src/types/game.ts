@@ -32,3 +32,15 @@ export interface SequenceMember {
   row: number;
   col: number;
 }
+
+export interface ClickStatus {
+  row: number;
+  col: number;
+  status:
+    | 'select-checker'
+    | 'unselect-checker'
+    | 'select-cell'
+    | 'unselect-cell'
+    | 'alert';
+  text: string;
+}

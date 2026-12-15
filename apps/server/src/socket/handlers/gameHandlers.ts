@@ -18,3 +18,21 @@ export function sendGameState(handlerData: HandlerData) {
     sender([userId], 'game:send-state', { gameState });
   };
 }
+
+export function sendClickStatus(handlerData: HandlerData) {
+  const { socket, socketManager } = handlerData;
+
+  return ({ row, col }: { row: number; col: number }): void => {
+    const { userId } = socket.data;
+
+    const response = socketManager.getClickStatus(userId, row, col);
+
+    if (!response) return;
+
+    const { clickStatus } = response;
+
+    const sender = getSender(handlerData);
+
+    sender([userId], 'game:send-click-status', { clickStatus });
+  };
+}

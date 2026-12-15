@@ -1,5 +1,5 @@
-import { StepType } from '@/types/game.types';
 import { Checker, CheckerColor, SequenceMember } from '@repo/shared/game';
+import { StepType } from '../types/types.ts';
 
 export default class CheckingClicksOnBoard {
   public constructor(
@@ -11,7 +11,7 @@ export default class CheckingClicksOnBoard {
     private readonly stepType: StepType
   ) {}
 
-  public isFirstClickOnChecker() {
+  public isFirstClickOnChecker(): boolean | undefined {
     return (
       this.checker &&
       this.checker.color === this.color &&
@@ -19,7 +19,7 @@ export default class CheckingClicksOnBoard {
     );
   }
 
-  public isSecondClickOnChecker() {
+  public isSecondClickOnChecker(): boolean | undefined {
     return (
       this.checker &&
       this.chain.length === 1 &&
@@ -28,7 +28,7 @@ export default class CheckingClicksOnBoard {
     );
   }
 
-  public isClickOnNearCell() {
+  public isClickOnNearCell(): boolean | undefined {
     return (
       !this.checker &&
       this.chain.length === 1 &&
@@ -39,7 +39,7 @@ export default class CheckingClicksOnBoard {
     );
   }
 
-  public isClickOnCellBehindChecker(checkers: Checker[]) {
+  public isClickOnCellBehindChecker(checkers: Checker[]): boolean | undefined {
     if (this.checker || this.chain.length === 0 || this.stepType === 'shift')
       return false;
 
@@ -67,7 +67,7 @@ export default class CheckingClicksOnBoard {
     );
   }
 
-  public isClickOnLastCell() {
+  public isClickOnLastCell(): boolean | undefined {
     if (this.chain.length < 2) return false;
 
     const lastIndex = this.chain.length - 1;

@@ -1,6 +1,11 @@
 import { RoomData } from '@repo/shared/room';
 import Game from './game.ts';
-import { ClickStatus, GameInputData, GameState } from '@repo/shared/game';
+import {
+  ClickStatus,
+  GameInputData,
+  GameState,
+  SequenceMember,
+} from '@repo/shared/game';
 
 export default class GameManager {
   private games: Game[] = [];
@@ -55,5 +60,13 @@ export default class GameManager {
     if (!game) return;
 
     game.endOfAlert();
+  }
+
+  public getResetSequence(userId: string): SequenceMember[] | undefined {
+    const game = this.games.find(game => game.hasPlayer(userId));
+
+    if (!game) return;
+
+    return game.getResetSequence();
   }
 }

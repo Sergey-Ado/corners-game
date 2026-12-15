@@ -1,6 +1,7 @@
 import { TypedServerIo, TypedSocket } from '../../types/types.ts';
 import getSocketMiddleware from '../middlewares/socketMiddleware.ts';
 import {
+  sendAskReset,
   sendClickStatus,
   sendEndOfAlert,
   sendGameState,
@@ -48,6 +49,7 @@ const initialConnected = (io: TypedServerIo) => {
     socket.on('game:ask-state', sendGameState(handlerData));
     socket.on('game:click-cell', sendClickStatus(handlerData));
     socket.on('game:end-of-alert', sendEndOfAlert(handlerData));
+    socket.on('game:ask-reset-sequence', sendAskReset(handlerData));
   };
 };
 

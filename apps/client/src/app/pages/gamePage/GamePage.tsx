@@ -76,8 +76,9 @@ export default function GamePage() {
   return (
     <main>
       <GameControls
-      // onClickReset={onClickReset}
-      // onClickMove={onClickMove}
+        socket={socket}
+        // onClickReset={onClickReset}
+        // onClickMove={onClickMove}
       />
       <div
         className={clsx(

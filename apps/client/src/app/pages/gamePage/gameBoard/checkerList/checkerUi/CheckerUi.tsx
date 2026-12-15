@@ -1,6 +1,6 @@
 import { RootState } from '@/app/store/store';
 import { TypedSocket } from '@/types/general.types';
-import { Checker, ClickStatus } from '@repo/shared/game';
+import { Checker, ClickStatus, SequenceMember } from '@repo/shared/game';
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -38,10 +38,26 @@ export default function CheckerUI({ row, col, color, socket }: props) {
       }
     };
 
+    const onSendResetSequence = ({
+      sequence,
+    }: {
+      sequence: SequenceMember[];
+    }) => {
+      const member = sequence.find(
+        item => item.row === row && item.col === col
+      );
+
+      if (!member) return;
+
+      setSelect(false);
+    };
+
     socket.on('game:send-click-status', onSendClickStatus);
+    socket.on('game:send-reset-sequence', onSendResetSequence);
 
     return () => {
       socket.off('game:send-click-status', onSendClickStatus);
+      socket.off('game:send-reset-sequence', onSendResetSequence);
     };
   });
 

@@ -2,6 +2,7 @@ import {
   // Checker,
   ClickStatus,
   GameState,
+  SequenceMember,
   // SequenceMember,
 } from './types/game.ts';
 import { RoomData, RoomState } from './types/room.ts';
@@ -26,7 +27,8 @@ type ClientEvent =
   //     payload: { sequence: SequenceMember[] };
   //   };
   | { type: 'game:click-cell'; payload: { row: number; col: number } }
-  | { type: 'game:end-of-alert' };
+  | { type: 'game:end-of-alert' }
+  | { type: 'game:ask-reset-sequence' };
 
 type ServerEvent =
   | {
@@ -52,7 +54,11 @@ type ServerEvent =
   //       currentMove: number;
   //     };
   //   }
-  | { type: 'game:send-click-status'; payload: { clickStatus: ClickStatus } };
+  | { type: 'game:send-click-status'; payload: { clickStatus: ClickStatus } }
+  | {
+      type: 'game:send-reset-sequence';
+      payload: { sequence: SequenceMember[] };
+    };
 
 type EventName<T> = T extends { type: infer K } ? K : never;
 

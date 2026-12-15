@@ -135,4 +135,12 @@ export default class Game {
   public endOfAlert(): void {
     this.canClick = true;
   }
+
+  public getResetSequence(): SequenceMember[] {
+    const sequence = structuredClone(this.sequence);
+
+    this.sequence = [];
+
+    return sequence;
+  }
 }

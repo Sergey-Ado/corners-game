@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import './BoardCell.css';
 import { TypedSocket } from '@/types/general.types';
 import { useEffect, useState } from 'react';
-import { ClickStatus, GameConstants } from '@repo/shared/game';
+import { ClickStatus, GameConstants, SequenceMember } from '@repo/shared/game';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/app/store/store';
 
@@ -46,10 +46,26 @@ export default function BoardCell({ row, col, socket }: props) {
       setText(clickStatus.text);
     };
 
+    const onSendResetSequence = ({
+      sequence,
+    }: {
+      sequence: SequenceMember[];
+    }) => {
+      const member = sequence.find(
+        item => item.row === row && item.col === col
+      );
+
+      if (!member) return;
+
+      setText('');
+    };
+
     socket.on('game:send-click-status', onSendClickStatus);
+    socket.on('game:send-reset-sequence', onSendResetSequence);
 
     return () => {
       socket.off('game:send-click-status', onSendClickStatus);
+      socket.off('game:send-reset-sequence', onSendResetSequence);
     };
   });
 

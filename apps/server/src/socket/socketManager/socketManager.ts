@@ -4,7 +4,12 @@ import RoomManager from './roomManager.ts';
 import { RoomData, RoomState } from '@repo/shared/room';
 import { Player } from '@repo/shared/user';
 import GameManager from './gameManager.ts';
-import { ClickStatus, GameInputData, GameState } from '@repo/shared/game';
+import {
+  ClickStatus,
+  GameInputData,
+  GameState,
+  SequenceMember,
+} from '@repo/shared/game';
 
 export class SocketManager {
   private lobbyManager = new LobbyManager();
@@ -147,5 +152,15 @@ export class SocketManager {
 
   public endOfAlert(userId: string): void {
     this.gameManager.endOfAlert(userId);
+  }
+
+  public getResetSequence(
+    userId: string
+  ): { resetSequence: SequenceMember[] } | undefined {
+    const resetSequence = this.gameManager.getResetSequence(userId);
+
+    if (!resetSequence) return;
+
+    return { resetSequence };
   }
 }

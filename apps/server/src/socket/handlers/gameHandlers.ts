@@ -46,3 +46,21 @@ export function sendEndOfAlert(handleData: HandlerData) {
     socketManager.endOfAlert(userId);
   };
 }
+
+export function sendAskReset(handleData: HandlerData) {
+  const { socket, socketManager } = handleData;
+
+  return (): void => {
+    const { userId } = socket.data;
+
+    const response = socketManager.getResetSequence(userId);
+
+    if (!response) return;
+
+    const { resetSequence } = response;
+
+    const sender = getSender(handleData);
+
+    sender([userId], 'game:send-reset-sequence', { sequence: resetSequence });
+  };
+}

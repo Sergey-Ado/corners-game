@@ -29,13 +29,29 @@ beforeEach(() => {
 });
 
 describe('CheckerUI', () => {
-  it('should rendered', () => {
+  it('should rendered with white color', () => {
     render(
       <CheckerUI
         id={0}
         row={0}
         col={0}
         color="white"
+        socket={mockSocket as TypedSocket}
+      />
+    );
+
+    const checkerIcon = screen.getByRole('checker-icon');
+
+    expect(checkerIcon).toBeInTheDocument();
+  });
+
+  it('should rendered with black color', () => {
+    render(
+      <CheckerUI
+        id={0}
+        row={0}
+        col={0}
+        color="black"
         socket={mockSocket as TypedSocket}
       />
     );
@@ -92,6 +108,60 @@ describe('CheckerUI', () => {
     });
 
     expect(checkerIcon).toHaveClass('animate-checker-pulse');
+  });
+
+  it('should not be animated if unselect-checker status sent', () => {
+    render(
+      <CheckerUI
+        id={0}
+        row={0}
+        col={0}
+        color="white"
+        socket={mockSocket as TypedSocket}
+      />
+    );
+
+    const checkerIcon = screen.getByRole('checker-icon');
+
+    const callback = (mockSocket.on as any).mock.calls.find(
+      (call: any[]) => call[0] === 'game:send-click-status'
+    )?.[1];
+
+    expect(callback).toBeDefined();
+    act(() => {
+      callback({
+        clickStatus: { row: 0, col: 0, status: 'unselect-checker', text: '' },
+      });
+    });
+
+    expect(checkerIcon).not.toHaveClass('animate-checker-pulse');
+  });
+
+  it('should not be animated if status sent with incorrect row and col', () => {
+    render(
+      <CheckerUI
+        id={0}
+        row={0}
+        col={0}
+        color="white"
+        socket={mockSocket as TypedSocket}
+      />
+    );
+
+    const checkerIcon = screen.getByRole('checker-icon');
+
+    const callback = (mockSocket.on as any).mock.calls.find(
+      (call: any[]) => call[0] === 'game:send-click-status'
+    )?.[1];
+
+    expect(callback).toBeDefined();
+    act(() => {
+      callback({
+        clickStatus: { row: 1, col: 1, status: 'select-checker', text: '' },
+      });
+    });
+
+    expect(checkerIcon).not.toHaveClass('animate-checker-pulse');
   });
 
   it('should not has hover class if isOwnMove is false', () => {

@@ -38,6 +38,7 @@ export default function BoardCell({ row, col, socket }: props) {
         setIsAlert(true);
         const timeout = setTimeout(() => {
           setIsAlert(false);
+          socket.emit('game:end-of-alert');
           clearTimeout(timeout);
         }, GameConstants.ALERT_DELAY);
       }

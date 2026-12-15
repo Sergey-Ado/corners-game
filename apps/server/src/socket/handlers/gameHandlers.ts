@@ -36,3 +36,13 @@ export function sendClickStatus(handlerData: HandlerData) {
     sender([userId], 'game:send-click-status', { clickStatus });
   };
 }
+
+export function sendEndOfAlert(handleData: HandlerData) {
+  const { socket, socketManager } = handleData;
+
+  return (): void => {
+    const { userId } = socket.data;
+
+    socketManager.endOfAlert(userId);
+  };
+}

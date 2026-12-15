@@ -25,7 +25,8 @@ type ClientEvent =
   //     type: 'game:sequence-to-server';
   //     payload: { sequence: SequenceMember[] };
   //   };
-  | { type: 'game:click-cell'; payload: { row: number; col: number } };
+  | { type: 'game:click-cell'; payload: { row: number; col: number } }
+  | { type: 'game:end-of-alert' };
 
 type ServerEvent =
   | {

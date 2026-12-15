@@ -144,4 +144,8 @@ export class SocketManager {
 
     return { clickStatus };
   }
+
+  public endOfAlert(userId: string): void {
+    this.gameManager.endOfAlert(userId);
+  }
 }

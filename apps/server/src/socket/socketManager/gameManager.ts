@@ -48,4 +48,12 @@ export default class GameManager {
 
     return game.getClickStatus(userId, row, col);
   }
+
+  public endOfAlert(userId: string): void {
+    const game = this.games.find(game => game.hasPlayer(userId));
+
+    if (!game) return;
+
+    game.endOfAlert();
+  }
 }

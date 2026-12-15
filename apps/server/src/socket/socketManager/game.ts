@@ -128,10 +128,11 @@ export default class Game {
     }
 
     this.canClick = false;
-    const timeout = setTimeout(() => {
-      this.canClick = true;
-      clearTimeout(timeout);
-    }, GameConstants.ALERT_DELAY);
+
     return { row, col, status: 'alert', text: '' };
+  }
+
+  public endOfAlert(): void {
+    this.canClick = true;
   }
 }

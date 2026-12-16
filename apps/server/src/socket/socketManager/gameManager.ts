@@ -6,6 +6,7 @@ import {
   GameState,
   SequenceMember,
 } from '@repo/shared/game';
+import { MoveSequence, SocketErrors } from '@repo/shared/socketEvents';
 
 export default class GameManager {
   private games: Game[] = [];
@@ -68,5 +69,15 @@ export default class GameManager {
     if (!game) return;
 
     return game.getResetSequence();
+  }
+
+  public getMoveSequences(
+    userId: string
+  ): MoveSequence[] | SocketErrors | undefined {
+    const game = this.games.find(game => game.hasPlayer(userId));
+
+    if (!game) return;
+
+    return game.getMoveSequences();
   }
 }

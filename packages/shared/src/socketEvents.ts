@@ -1,4 +1,5 @@
 import {
+  Checker,
   // Checker,
   ClickStatus,
   GameState,
@@ -11,6 +12,16 @@ import { Player } from './types/user.ts';
 export enum UserStatus {
   IN_LOBBY = 'in-lobby',
   IN_GAME = 'in-game',
+}
+
+export enum SocketErrors {
+  SHORT_SEQUENCE = 'short-sequence',
+}
+
+export interface MoveSequence {
+  userId: string;
+  checker: Checker;
+  sequence: SequenceMember[];
 }
 
 type ClientEvent =
@@ -28,7 +39,8 @@ type ClientEvent =
   //   };
   | { type: 'game:click-cell'; payload: { row: number; col: number } }
   | { type: 'game:end-of-alert' }
-  | { type: 'game:ask-reset-sequence' };
+  | { type: 'game:ask-reset-sequence' }
+  | { type: 'game:ask-move-sequence' };
 
 type ServerEvent =
   | {
@@ -58,7 +70,12 @@ type ServerEvent =
   | {
       type: 'game:send-reset-sequence';
       payload: { sequence: SequenceMember[] };
-    };
+    }
+  | {
+      type: 'game:send-move-sequence';
+      payload: { checker: Checker; sequence: SequenceMember[] };
+    }
+  | { type: 'error'; payload: { message: SocketErrors } };
 
 type EventName<T> = T extends { type: infer K } ? K : never;
 

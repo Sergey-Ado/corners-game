@@ -47,7 +47,7 @@ export function sendEndOfAlert(handleData: HandlerData) {
   };
 }
 
-export function sendAskReset(handleData: HandlerData) {
+export function sendResetSequence(handleData: HandlerData) {
   const { socket, socketManager } = handleData;
 
   return (): void => {
@@ -62,5 +62,30 @@ export function sendAskReset(handleData: HandlerData) {
     const sender = getSender(handleData);
 
     sender([userId], 'game:send-reset-sequence', { sequence: resetSequence });
+  };
+}
+
+export function SendMoveSequences(handleData: HandlerData) {
+  const { socket, socketManager } = handleData;
+
+  return (): void => {
+    const { userId } = socket.data;
+
+    const response = socketManager.getMoveSequences(userId);
+
+    if (!response) return;
+
+    const sender = getSender(handleData);
+
+    if ('message' in response && response['message'])
+      sender([userId], 'error', { message: response.message });
+    else {
+      const { moveSequences } = response;
+
+      for (const moveSequence of moveSequences) {
+        const { userId, checker, sequence } = moveSequence;
+        sender([userId], 'game:send-move-sequence', { checker, sequence });
+      }
+    }
   };
 }

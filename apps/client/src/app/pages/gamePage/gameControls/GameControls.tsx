@@ -32,6 +32,10 @@ export default function GameControls(
     socket.emit('game:ask-reset-sequence');
   };
 
+  const onClickMove = () => {
+    socket.emit('game:ask-move-sequence');
+  };
+
   return (
     <div
       className={clsx(
@@ -53,8 +57,7 @@ export default function GameControls(
           type="button"
           className="button px-2 py-1"
           disabled={!isOwnMove}
-          // onClick={onClickMove}
-        >
+          onClick={onClickMove}>
           {move}
         </button>
       </div>

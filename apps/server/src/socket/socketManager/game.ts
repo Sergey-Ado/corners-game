@@ -9,6 +9,8 @@ import { Player } from '@repo/shared/user';
 import reverseCoordinate from '../../utils/reverseCoordinate.ts';
 import CheckingClicksOnBoard from '../../utils/checkingClicksOnBoard.ts';
 import { StepType } from '../../types/types.ts';
+import { MoveSequence, SocketErrors } from '@repo/shared/socketEvents';
+import reverseCoordinates from '../../utils/reverseCoordinate.ts';
 
 export default class Game {
   private checkers: Checker[];
@@ -142,5 +144,29 @@ export default class Game {
     this.sequence = [];
 
     return sequence;
+  }
+
+  public getMoveSequences(): MoveSequence[] | SocketErrors {
+    if (this.sequence.length < 2) return SocketErrors.SHORT_SEQUENCE;
+
+    const { row, col } = this.sequence[0];
+    const checker = this.checkers.find(
+      item => item.row === row && item.col === col
+    );
+
+    if (!checker) return SocketErrors.SHORT_SEQUENCE;
+
+    return [
+      {
+        userId: this.whitePlayer.id,
+        checker,
+        sequence: this.sequence,
+      },
+      {
+        userId: this.blackPlayer.id,
+        checker: reverseCoordinates(checker),
+        sequence: reverseCoordinates(this.sequence),
+      },
+    ];
   }
 }

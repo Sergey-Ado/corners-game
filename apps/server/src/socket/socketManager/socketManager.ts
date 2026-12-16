@@ -1,4 +1,8 @@
-import { UserStatus } from '@repo/shared/socketEvents';
+import {
+  MoveSequence,
+  SocketErrors,
+  UserStatus,
+} from '@repo/shared/socketEvents';
 import { LobbyManager } from './lobbyManager.ts';
 import RoomManager from './roomManager.ts';
 import { RoomData, RoomState } from '@repo/shared/room';
@@ -162,5 +166,17 @@ export class SocketManager {
     if (!resetSequence) return;
 
     return { resetSequence };
+  }
+
+  public getMoveSequences(
+    userId: string
+  ): { moveSequences: MoveSequence[]; message?: SocketErrors } | undefined {
+    const moveSequences = this.gameManager.getMoveSequences(userId);
+
+    if (!moveSequences) return;
+
+    return typeof moveSequences === 'string'
+      ? { moveSequences: [], message: moveSequences }
+      : { moveSequences };
   }
 }

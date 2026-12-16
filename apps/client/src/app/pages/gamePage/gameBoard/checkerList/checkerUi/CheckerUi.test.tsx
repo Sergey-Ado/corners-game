@@ -164,6 +164,82 @@ describe('CheckerUI', () => {
     expect(checkerIcon).not.toHaveClass('animate-checker-pulse');
   });
 
+  it('should not be animated after reset sequence', () => {
+    render(
+      <CheckerUI
+        id={0}
+        row={0}
+        col={0}
+        color="white"
+        socket={mockSocket as TypedSocket}
+      />
+    );
+
+    const checkerIcon = screen.getByRole('checker-icon');
+
+    let callback = (mockSocket.on as any).mock.calls.find(
+      (call: any[]) => call[0] === 'game:send-click-status'
+    )?.[1];
+
+    act(() => {
+      callback({
+        clickStatus: { row: 0, col: 0, status: 'select-checker', text: '' },
+      });
+    });
+
+    expect(checkerIcon).toHaveClass('animate-checker-pulse');
+
+    callback = (mockSocket.on as any).mock.calls.find(
+      (call: any[]) => call[0] === 'game:send-reset-sequence'
+    )?.[1];
+
+    act(() => {
+      callback({
+        sequence: [{ row: 0, col: 0 }],
+      });
+    });
+
+    expect(checkerIcon).not.toHaveClass('animate-checker-pulse');
+  });
+
+  it('should be animated after reset sequence if row or col is incorrect', () => {
+    render(
+      <CheckerUI
+        id={0}
+        row={0}
+        col={0}
+        color="white"
+        socket={mockSocket as TypedSocket}
+      />
+    );
+
+    const checkerIcon = screen.getByRole('checker-icon');
+
+    let callback = (mockSocket.on as any).mock.calls.find(
+      (call: any[]) => call[0] === 'game:send-click-status'
+    )?.[1];
+
+    act(() => {
+      callback({
+        clickStatus: { row: 0, col: 0, status: 'select-checker', text: '' },
+      });
+    });
+
+    expect(checkerIcon).toHaveClass('animate-checker-pulse');
+
+    callback = (mockSocket.on as any).mock.calls.find(
+      (call: any[]) => call[0] === 'game:send-reset-sequence'
+    )?.[1];
+
+    act(() => {
+      callback({
+        sequence: [{ row: 0, col: 1 }],
+      });
+    });
+
+    expect(checkerIcon).toHaveClass('animate-checker-pulse');
+  });
+
   it('should not has hover class if isOwnMove is false', () => {
     mockState.general.game.isOwnMove = false;
     render(

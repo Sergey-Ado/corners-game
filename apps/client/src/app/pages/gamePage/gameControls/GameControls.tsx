@@ -5,15 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 interface props {
-  // onClickReset: () => void;
-  // onClickMove: () => void;
   socket: TypedSocket;
 }
 
-export default function GameControls(
-  // { onClickReset, onClickMove }: props
-  { socket }: props
-) {
+export default function GameControls({ socket }: props) {
   const isOwnMove = useSelector(
     (state: RootState) => state.general.game.isOwnMove
   );
@@ -50,14 +45,16 @@ export default function GameControls(
           type="button"
           className="button px-2 py-1"
           onClick={onClickReset}
-          disabled={!isOwnMove}>
+          disabled={!isOwnMove}
+          role="reset-button">
           {reset}
         </button>
         <button
           type="button"
           className="button px-2 py-1"
           disabled={!isOwnMove}
-          onClick={onClickMove}>
+          onClick={onClickMove}
+          role="move-button">
           {move}
         </button>
       </div>

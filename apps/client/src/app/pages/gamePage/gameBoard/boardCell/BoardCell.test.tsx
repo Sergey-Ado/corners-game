@@ -147,6 +147,66 @@ describe('BoardCell', () => {
     expect(boardCell).toHaveTextContent('1');
   });
 
+  it('should not have text after reset sequence', () => {
+    render(<BoardCell row={0} col={0} socket={mockSocket as TypedSocket} />);
+
+    let callback = (mockSocket.on as any).mock.calls.find(
+      (call: any[]) => call[0] === 'game:send-click-status'
+    )?.[1];
+
+    act(() => {
+      callback({
+        clickStatus: { row: 0, col: 0, status: 'select-cell', text: '1' },
+      });
+    });
+
+    const boardCell = screen.getByRole('gridcell');
+
+    expect(boardCell).toHaveTextContent('1');
+
+    callback = (mockSocket.on as any).mock.calls.find(
+      (call: any[]) => call[0] === 'game:send-reset-sequence'
+    )?.[1];
+
+    act(() => {
+      callback({
+        sequence: [{ row: 0, col: 0 }],
+      });
+    });
+
+    expect(boardCell).toHaveTextContent('');
+  });
+
+  it('should have text after reset sequence if cell is not in sequence', () => {
+    render(<BoardCell row={0} col={0} socket={mockSocket as TypedSocket} />);
+
+    let callback = (mockSocket.on as any).mock.calls.find(
+      (call: any[]) => call[0] === 'game:send-click-status'
+    )?.[1];
+
+    act(() => {
+      callback({
+        clickStatus: { row: 0, col: 0, status: 'select-cell', text: '1' },
+      });
+    });
+
+    const boardCell = screen.getByRole('gridcell');
+
+    expect(boardCell).toHaveTextContent('1');
+
+    callback = (mockSocket.on as any).mock.calls.find(
+      (call: any[]) => call[0] === 'game:send-reset-sequence'
+    )?.[1];
+
+    act(() => {
+      callback({
+        sequence: [{ row: 0, col: 1 }],
+      });
+    });
+
+    expect(boardCell).toHaveTextContent('1');
+  });
+
   it('should not has chess-square class if isOwnMove is false', () => {
     mockState.general.game.isOwnMove = false;
     render(<BoardCell row={0} col={0} socket={mockSocket as TypedSocket} />);

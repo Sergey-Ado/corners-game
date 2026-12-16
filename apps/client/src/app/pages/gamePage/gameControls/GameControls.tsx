@@ -36,7 +36,8 @@ export default function GameControls({ socket }: props) {
       className={clsx(
         'visual-panel p-2',
         'flex items-center gap-2 flex-wrap justify-center'
-      )}>
+      )}
+      role="game-controls">
       <span className="grow text-center">
         {isOwnMove ? yourMove : opponentsMove}: {currentMove}
       </span>

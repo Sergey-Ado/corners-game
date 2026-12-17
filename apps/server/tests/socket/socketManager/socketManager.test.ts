@@ -1,10 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import { SocketManager } from '../../../src/socket/socketManager/socketManager.ts';
 import { RoomData, RoomState } from '@repo/shared/room';
-import { UserStatus } from '@repo/shared/socketEvents';
+import {
+  MoveSequence,
+  SocketErrors,
+  UserStatus,
+} from '@repo/shared/socketEvents';
 import RoomManager from '../../../src/socket/socketManager/roomManager.ts';
 import GameManager from '../../../src/socket/socketManager/gameManager.ts';
-import { GameInputData } from '@repo/shared/game';
+import { ClickStatus, GameInputData } from '@repo/shared/game';
 import Game from '../../../src/socket/socketManager/game.ts';
 
 const mockRoomData: RoomData[] = [
@@ -372,5 +376,150 @@ describe('socketManager', () => {
     const result = socketManager.getGameState('user-1');
 
     expect(result).toBeUndefined();
+  });
+
+  it('should return clickStatus', () => {
+    const socketManager = new SocketManager();
+
+    const clickStatus: ClickStatus = {
+      row: 0,
+      col: 0,
+      status: 'select-checker',
+      text: '',
+    };
+
+    const spy = vi
+      .spyOn(GameManager.prototype, 'getClickStatus')
+      .mockImplementation(() => clickStatus as ClickStatus);
+
+    const result = socketManager.getClickStatus('user-1', 0, 0);
+
+    expect(result).toEqual({ clickStatus });
+
+    spy.mockRestore();
+  });
+
+  it('should return undefined if clickStatus is undefined', () => {
+    const socketManager = new SocketManager();
+
+    const spy = vi
+      .spyOn(GameManager.prototype, 'getClickStatus')
+      .mockImplementation(() => undefined);
+
+    const result = socketManager.getClickStatus('user-1', 0, 0);
+
+    expect(result).toBeUndefined();
+
+    spy.mockRestore();
+  });
+
+  it('should end alert', () => {
+    const socketManager = new SocketManager();
+
+    const spy = vi
+      .spyOn(GameManager.prototype, 'endOfAlert')
+      .mockImplementation(() => {});
+
+    socketManager.endOfAlert('user-1');
+
+    expect(spy).toHaveBeenCalled();
+
+    spy.mockRestore();
+  });
+
+  it('should return resetSequence', () => {
+    const socketManager = new SocketManager();
+
+    const resetSequence = [
+      { row: 0, col: 0 },
+      { row: 1, col: 0 },
+    ];
+
+    const spy = vi
+      .spyOn(GameManager.prototype, 'getResetSequence')
+      .mockImplementation(() => resetSequence);
+
+    const result = socketManager.getResetSequence('user-1');
+
+    expect(result).toEqual({ resetSequence });
+
+    spy.mockRestore();
+  });
+
+  it('should return undefined if resetSequence is undefined', () => {
+    const socketManager = new SocketManager();
+
+    const spy = vi
+      .spyOn(GameManager.prototype, 'getResetSequence')
+      .mockImplementation(() => undefined);
+
+    const result = socketManager.getResetSequence('user-1');
+
+    expect(result).toBeUndefined();
+
+    spy.mockRestore();
+  });
+
+  it('should return moveSequences', () => {
+    const socketManager = new SocketManager();
+
+    const moveSequences = [
+      {
+        userId: 'user-1',
+        checker: { id: 0, row: 0, col: 0, color: 'white' },
+        sequence: [
+          { row: 0, col: 0 },
+          { row: 1, col: 0 },
+        ],
+      },
+      {
+        userId: 'user-2',
+        checker: { id: 0, row: 7, col: 7, color: 'white' },
+        sequence: [
+          { row: 7, col: 7 },
+          { row: 6, col: 7 },
+        ],
+      },
+    ];
+
+    const spy = vi
+      .spyOn(GameManager.prototype, 'getMoveSequences')
+      .mockImplementation(() => moveSequences as MoveSequence[]);
+
+    const result = socketManager.getMoveSequences('user-1');
+
+    expect(result).toEqual({ moveSequences });
+
+    spy.mockRestore();
+  });
+
+  it('should return message if moveSequence is string', () => {
+    const socketManager = new SocketManager();
+
+    const moveSequences = SocketErrors.SHORT_SEQUENCE;
+
+    const spy = vi
+      .spyOn(GameManager.prototype, 'getMoveSequences')
+      .mockImplementation(() => moveSequences);
+
+    const result = socketManager.getMoveSequences('user-1');
+
+    expect(result).toEqual({ moveSequences: [], message: moveSequences });
+
+    spy.mockRestore();
+  });
+
+  it('should return undefined if moveSequences is undefined', () => {
+    const socketManager = new SocketManager();
+
+    const spy = vi
+      .spyOn(GameManager.prototype, 'getMoveSequences')
+      .mockImplementation(() => undefined);
+
+    const result = socketManager.getMoveSequences('user-1');
+
+    expect(result).toBeUndefined();
+
+    spy.mockRestore();
   });
 });

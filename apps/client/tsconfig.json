@@ -1,6 +1,6 @@
 {
   "extends": "@repo/typescript-config/vite.json",
-  "include": ["src"],
+  "include": ["src", "../server/src/utils/checkingClicksOnBoard.ts"],
   "compilerOptions": {
     "jsx": "react-jsx",
     "paths": {

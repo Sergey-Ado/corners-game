@@ -78,6 +78,7 @@
       "opponents-move": "Opponent's move",
       "reset": "Reset",
       "move": "Move"
-    }
+    },
+    "error": "You haven’t defined the sequence of steps!"
   }
 }

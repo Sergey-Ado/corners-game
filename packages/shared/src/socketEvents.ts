@@ -1,10 +1,27 @@
-import { GameState } from './types/game.ts';
+import {
+  Checker,
+  // Checker,
+  ClickStatus,
+  GameState,
+  SequenceMember,
+  // SequenceMember,
+} from './types/game.ts';
 import { RoomData, RoomState } from './types/room.ts';
 import { Player } from './types/user.ts';
 
 export enum UserStatus {
   IN_LOBBY = 'in-lobby',
   IN_GAME = 'in-game',
+}
+
+export enum SocketErrors {
+  SHORT_SEQUENCE = 'short-sequence',
+}
+
+export interface MoveSequence {
+  userId: string;
+  checker: Checker;
+  sequence: SequenceMember[];
 }
 
 type ClientEvent =
@@ -15,7 +32,15 @@ type ClientEvent =
   | { type: 'lobby:ask-joining'; payload: { roomId: string } }
   | { type: 'lobby:cancel-joining' }
   | { type: 'lobby:ok-joining' }
-  | { type: 'game:ask-state' };
+  | { type: 'game:ask-state' }
+  // | {
+  //     type: 'game:sequence-to-server';
+  //     payload: { sequence: SequenceMember[] };
+  //   };
+  | { type: 'game:click-cell'; payload: { row: number; col: number } }
+  | { type: 'game:end-of-alert' }
+  | { type: 'game:ask-reset-sequence' }
+  | { type: 'game:ask-move-sequence' };
 
 type ServerEvent =
   | {
@@ -31,7 +56,26 @@ type ServerEvent =
       payload: { room: RoomData; initiator: Player };
     }
   | { type: 'game:started-game' }
-  | { type: 'game:send-state'; payload: { gameState: GameState } };
+  | { type: 'game:send-state'; payload: { gameState: GameState } }
+  // | {
+  //     type: 'game:sequence-to-server';
+  //     payload: {
+  //       checker: Checker;
+  //       sequence: SequenceMember[];
+  //       currentPlayer: Player;
+  //       currentMove: number;
+  //     };
+  //   }
+  | { type: 'game:send-click-status'; payload: { clickStatus: ClickStatus } }
+  | {
+      type: 'game:send-reset-sequence';
+      payload: { sequence: SequenceMember[] };
+    }
+  | {
+      type: 'game:send-move-sequence';
+      payload: { checker: Checker; sequence: SequenceMember[] };
+    }
+  | { type: 'error'; payload: { message: SocketErrors } };
 
 type EventName<T> = T extends { type: infer K } ? K : never;
 

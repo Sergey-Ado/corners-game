@@ -1,10 +1,19 @@
-import { UserStatus } from '@repo/shared/socketEvents';
+import {
+  MoveSequence,
+  SocketErrors,
+  UserStatus,
+} from '@repo/shared/socketEvents';
 import { LobbyManager } from './lobbyManager.ts';
 import RoomManager from './roomManager.ts';
 import { RoomData, RoomState } from '@repo/shared/room';
 import { Player } from '@repo/shared/user';
 import GameManager from './gameManager.ts';
-import { GameInputData, GameState } from '@repo/shared/game';
+import {
+  ClickStatus,
+  GameInputData,
+  GameState,
+  SequenceMember,
+} from '@repo/shared/game';
 
 export class SocketManager {
   private lobbyManager = new LobbyManager();
@@ -45,11 +54,10 @@ export class SocketManager {
         lobbyPlayerIds: string[];
       }
     | undefined {
-    const lobbyPlayerIds = this.lobbyManager.getPlayerIds();
+    if (!this.roomManager.removeRoomById(roomId)) return;
 
-    if (this.roomManager.removeRoomById(roomId)) {
-      return { lobbyPlayerIds };
-    }
+    const lobbyPlayerIds = this.lobbyManager.getPlayerIds();
+    return { lobbyPlayerIds };
   }
 
   public createRoom(
@@ -129,6 +137,46 @@ export class SocketManager {
   public getGameState(userId: string): { gameState: GameState } | undefined {
     const gameState = this.gameManager.getGameState(userId);
 
-    if (gameState) return { gameState };
+    if (!gameState) return;
+
+    return { gameState };
+  }
+
+  public getClickStatus(
+    userId: string,
+    row: number,
+    col: number
+  ): { clickStatus: ClickStatus } | undefined {
+    const clickStatus = this.gameManager.getClickStatus(userId, row, col);
+
+    if (!clickStatus) return;
+
+    return { clickStatus };
+  }
+
+  public endOfAlert(userId: string): void {
+    this.gameManager.endOfAlert(userId);
+  }
+
+  public getResetSequence(
+    userId: string
+  ): { resetSequence: SequenceMember[] } | undefined {
+    const resetSequence = this.gameManager.getResetSequence(userId);
+
+    if (!resetSequence) return;
+
+    return { resetSequence };
+  }
+
+  public getMoveSequences(
+    userId: string
+  ): { moveSequences: MoveSequence[]; message?: SocketErrors } | undefined {
+    const moveSequences = this.gameManager.getMoveSequences(userId);
+
+    if (!moveSequences) return;
+
+    return typeof moveSequences === 'string'
+      ? { moveSequences: [], message: moveSequences }
+      : { moveSequences };
   }
 }

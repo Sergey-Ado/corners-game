@@ -1,6 +1,12 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import {
+  fireEvent,
+  // fireEvent,
+  render,
+  screen,
+} from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import GameControls from './GameControls';
+import { TypedSocket } from '@/types/general.types';
 
 const { mockState } = vi.hoisted(() => ({
   mockState: {
@@ -13,16 +19,20 @@ const { mockState } = vi.hoisted(() => ({
   },
 }));
 
+const mockSocket: Partial<TypedSocket> = {
+  emit: vi.fn(),
+};
+
 vi.mock('react-redux', () => ({
   useSelector: (selector: (state: typeof mockState) => unknown) =>
     selector(mockState),
 }));
 
-vi.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string) => key,
-  }),
-}));
+// vi.mock('react-i18next', () => ({
+//   useTranslation: () => ({
+//     t: (key: string) => key,
+//   }),
+// }));
 
 beforeEach(() => {
   mockState.general.game.isOwnMove = true;
@@ -31,39 +41,37 @@ beforeEach(() => {
 
 describe('GameControls', () => {
   it('shows the current move and enables controls on the local player turn', () => {
-    const onClickReset = vi.fn();
-    render(<GameControls onClickReset={onClickReset} />);
-
+    render(<GameControls socket={mockSocket as TypedSocket} />);
     expect(screen.getByText('game.panel.your-move: 3')).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: 'game.panel.reset' })
-    ).toBeEnabled();
-    expect(
-      screen.getByRole('button', { name: 'game.panel.move' })
-    ).toBeEnabled();
+    expect(screen.getByRole('reset-button')).toBeEnabled();
+    expect(screen.getByRole('move-button')).toBeEnabled();
   });
 
   it('shows the opponent turn and disables controls when it is not the local turn', () => {
     mockState.general.game.isOwnMove = false;
-    render(<GameControls onClickReset={vi.fn()} />);
-
+    render(<GameControls socket={mockSocket as TypedSocket} />);
     expect(
       screen.getByText('game.panel.opponents-move: 3')
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: 'game.panel.reset' })
-    ).toBeDisabled();
-    expect(
-      screen.getByRole('button', { name: 'game.panel.move' })
-    ).toBeDisabled();
+    expect(screen.getByRole('reset-button')).toBeDisabled();
+    expect(screen.getByRole('move-button')).toBeDisabled();
   });
 
-  it('calls onClickReset when the reset button is clicked', () => {
-    const onClickReset = vi.fn();
-    render(<GameControls onClickReset={onClickReset} />);
+  it('calls socket.emit with game:ask-reset-sequence when reset button is clicked', () => {
+    render(<GameControls socket={mockSocket as TypedSocket} />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'game.panel.reset' }));
+    const resetButton = screen.getByRole('reset-button');
+    fireEvent.click(resetButton);
 
-    expect(onClickReset).toHaveBeenCalledOnce();
+    expect(mockSocket.emit).toHaveBeenCalledWith('game:ask-reset-sequence');
+  });
+
+  it('calls socket.emit with game:ask-move-sequence when move button is clicked', () => {
+    render(<GameControls socket={mockSocket as TypedSocket} />);
+
+    const moveButton = screen.getByRole('move-button');
+    fireEvent.click(moveButton);
+
+    expect(mockSocket.emit).toHaveBeenCalledWith('game:ask-move-sequence');
   });
 });

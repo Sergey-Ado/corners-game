@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import CheckingClicksOnBoard from './checkingClicksOnBoard';
+import CheckingClicksOnBoard from '../../../server/src/utils/checkingClicksOnBoard';
 
 describe('CheckingClicksOnBoard', () => {
   it('should return true using isFirstClickOnChecker if chain is clean and click on checker', () => {

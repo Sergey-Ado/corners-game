@@ -5,12 +5,15 @@ export interface GameInputData {
   guest: Player;
 }
 
-export type CheckerColor = 'white' | 'black';
-
-export interface Checker {
-  id: number;
+export interface SequenceMember {
   row: number;
   col: number;
+}
+
+export type CheckerColor = 'white' | 'black';
+
+export interface Checker extends SequenceMember {
+  id: number;
   color: CheckerColor;
 }
 
@@ -26,4 +29,16 @@ export interface GameState {
   currentMove: number;
   checkers: Checker[];
   playerColor: CheckerColor;
+}
+
+export interface ClickStatus {
+  row: number;
+  col: number;
+  status:
+    | 'select-checker'
+    | 'unselect-checker'
+    | 'select-cell'
+    | 'unselect-cell'
+    | 'alert';
+  text: string;
 }

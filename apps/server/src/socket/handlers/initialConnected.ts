@@ -4,7 +4,7 @@ import {
   sendClickStatus,
   sendEndOfAlert,
   sendGameState,
-  SendMoveSequences,
+  sendMoveSequences,
   sendResetSequence,
 } from './gameHandlers.ts';
 import initialSocketStores from './initialSocketStores.ts';
@@ -51,7 +51,7 @@ const initialConnected = (io: TypedServerIo) => {
     socket.on('game:click-cell', sendClickStatus(handlerData));
     socket.on('game:end-of-alert', sendEndOfAlert(handlerData));
     socket.on('game:ask-reset-sequence', sendResetSequence(handlerData));
-    socket.on('game:ask-move-sequence', SendMoveSequences(handlerData));
+    socket.on('game:ask-move-sequence', sendMoveSequences(handlerData));
   };
 };
 

@@ -65,7 +65,7 @@ export function sendResetSequence(handleData: HandlerData) {
   };
 }
 
-export function SendMoveSequences(handleData: HandlerData) {
+export function sendMoveSequences(handleData: HandlerData) {
   const { socket, socketManager } = handleData;
 
   return (): void => {
@@ -77,7 +77,7 @@ export function SendMoveSequences(handleData: HandlerData) {
 
     const sender = getSender(handleData);
 
-    if ('message' in response && response['message'])
+    if (response['message'])
       sender([userId], 'error', { message: response.message });
     else {
       const { moveSequences } = response;
